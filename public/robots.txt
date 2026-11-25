@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beamazingcolors.github.io/la-casa-de-antonella/sitemap.xml

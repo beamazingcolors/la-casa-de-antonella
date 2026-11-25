@@ -21,12 +21,12 @@
 
     <!-- Theme & Favicons -->
     <meta name="theme-color" content="#FAF7F2" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <link rel="canonical" href="https://lacasadeantonella.mx/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
+    <link rel="canonical" href="https://beamazingcolors.github.io/la-casa-de-antonella/" />
 
     <!-- Optimización de velocidad: precarga de imagen hero y preconexión a fuentes -->
-    <link rel="preload" as="image" href="/images/hero-workshop.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="%BASE_URL%images/hero-workshop.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,7 +38,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="La Casa de Antonella" />
-    <meta property="og:url" content="https://lacasadeantonella.mx/" />
+    <meta property="og:url" content="https://beamazingcolors.github.io/la-casa-de-antonella/" />
     <meta
       property="og:title"
       content="La Casa de Antonella — Donde crear se vuelve experiencia"
@@ -47,8 +47,14 @@
       property="og:description"
       content="Talleres de pintura, florería, decoración y eventos íntimos en Cancún. Un espacio para desconectarte de la rutina, crear con tus manos y compartir momentos con intención."
     />
-    <meta property="og:image" content="/images/hero-workshop.jpg" />
-    <meta property="og:image:alt" content="Mesa creativa con flores, pinceles y materiales artísticos de La Casa de Antonella" />
+    <meta
+      property="og:image"
+      content="https://beamazingcolors.github.io/la-casa-de-antonella/images/hero-workshop.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Mesa creativa con flores, pinceles y materiales artísticos de La Casa de Antonella"
+    />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -60,7 +66,10 @@
       name="twitter:description"
       content="Donde crear se vuelve experiencia. Talleres de pintura, diseño floral, decoración y eventos privados en Cancún."
     />
-    <meta name="twitter:image" content="/images/hero-workshop.jpg" />
+    <meta
+      name="twitter:image"
+      content="https://beamazingcolors.github.io/la-casa-de-antonella/images/hero-workshop.jpg"
+    />
 
     <!-- Local SEO Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -68,7 +77,7 @@
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "La Casa de Antonella",
-        "url": "https://lacasadeantonella.mx/",
+        "url": "https://beamazingcolors.github.io/la-casa-de-antonella/",
         "telephone": "+52 477 792 7152",
         "description": "Espacio creativo en Cancún dedicado a talleres de pintura, diseño floral, decoración, actividades artísticas y eventos privados petit.",
         "slogan": "Donde crear se vuelve experiencia",
@@ -94,10 +103,9 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-CHERqwFZ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-_-8pgz6v.css">
   </head>
-  <body class="bg-[#FAF7F2] text-[#2E2620] antialiased transition-colors duration-300 dark:bg-[#1A1512] dark:text-[#F4EDE4] selection:bg-[#E6CFC5] selection:text-[#2E2620]">
+  <body class="bg-[#FAF7F2] text-[#2E2620] antialiased selection:bg-[#E6CFC5] selection:text-[#2E2620]">
     <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

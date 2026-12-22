@@ -3,6 +3,9 @@ name: Deploy La Casa de Antonella to GitHub Pages
 on:
   push:
     branches: ['main']
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm ci

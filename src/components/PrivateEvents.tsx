@@ -3,6 +3,7 @@ import { PRIVATE_EVENT_OPTIONS } from '../data/privateEvents';
 import { BRAND_CONFIG } from '../config/brand';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { BotanicalMark, InstagramIcon } from './BrandEmblem';
+import { ClickableImage } from './ClickableImage';
 import { assetUrl } from '../utils/assets';
 
 interface PrivateEventsProps {
@@ -12,14 +13,9 @@ interface PrivateEventsProps {
 
 const EVENT_SHOWCASE = [
   {
-    image: assetUrl('images/evento-mesa-capri.jpg'),
-    alt: 'Montaje de mesa Capri con hortensias azules, limones, copas cobalto y aros dorados',
-    label: 'Montaje y cristalería',
-  },
-  {
-    image: assetUrl('images/evento-mesa-postres.jpg'),
-    alt: 'Mesa de postres con pastel temático, cupcakes en bases doradas y letrero neón Happy Birthday',
-    label: 'Mesas de postres y pastel',
+    image: assetUrl('images/evento-mesa-salvia.jpg'),
+    alt: 'Mesa vestida con gasa verde salvia, bajoplatos rústicos y copas verdes grabadas',
+    label: 'Ambientación de mesas',
   },
   {
     image: assetUrl('images/evento-arco-organico.jpg'),
@@ -27,9 +23,14 @@ const EVENT_SHOWCASE = [
     label: 'Arcos orgánicos y dulces',
   },
   {
-    image: assetUrl('images/evento-mesa-salvia.jpg'),
-    alt: 'Mesa vestida con gasa verde salvia, bajoplatos rústicos y copas verdes grabadas',
-    label: 'Ambientación de mesas',
+    image: assetUrl('images/ig-boda-mesa.jpg'),
+    alt: 'Mesa nupcial con florero de alabastro, cristalería y montaje romántico en Instagram de Eventos Antonella',
+    label: 'Bodas y celebraciones',
+  },
+  {
+    image: assetUrl('images/evento-caballete.jpg'),
+    alt: 'Caballete de bienvenida personalizado para eventos y recepciones de Eventos Antonella',
+    label: 'Señalética y bienvenida',
   },
 ];
 
@@ -79,7 +80,7 @@ export function PrivateEvents({
               <button
                 type="button"
                 onClick={onDesignExperienceClick}
-                className="btn-editorial inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#FAF7F2] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
+                className="btn-editorial inline-flex cursor-pointer items-center gap-2.5 bg-[#FAF7F2] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
               >
                 Cotiza tu evento o catering
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -98,15 +99,14 @@ export function PrivateEvents({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[2px] bg-[#43372E]">
-              <img
-                src={assetUrl('images/evento-mesa-capri.jpg')}
-                alt="Montaje real de mesa con cristalería azul, flores frescas y aros dorados de Eventos Antonella"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
+            <ClickableImage
+              src={assetUrl('images/ig-jardin-banquete.jpg')}
+              alt="Banquete al aire libre en jardín con velas, flores y montaje de Eventos Antonella"
+              caption="Montaje y banquete al aire libre de Eventos Antonella en Cancún"
+              label="Eventos Antonella"
+              containerClassName="aspect-[4/3] rounded-[2px] bg-[#43372E]"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
 
@@ -119,15 +119,14 @@ export function PrivateEvents({
         >
           {EVENT_SHOWCASE.map((shot) => (
             <div key={shot.label} className="overflow-hidden rounded-[2px] bg-[#4A3D33]">
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={shot.image}
-                  alt={shot.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
+              <ClickableImage
+                src={shot.image}
+                alt={shot.alt}
+                caption={shot.alt}
+                label={shot.label}
+                containerClassName="aspect-[4/3]"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
               <p className="px-4 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#E8D2C8]">
                 {shot.label}
               </p>

@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, X } from 'lucide-react';
 import { WORKSHOP_CATEGORIES, WORKSHOPS } from '../data/workshops';
 import type { Workshop, WorkshopCategoryId } from '../types/experience';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { ClickableImage } from './ClickableImage';
 
 interface WorkshopsProps {
   onReserveClick: (experienceTitle: string) => void;
@@ -54,7 +55,7 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
 
         {/* Filtros por categoría */}
         <div
-          className="mt-10 flex flex-wrap gap-2.5 border-b border-[#E4D8C7] pb-6 dark:border-[#362D27]"
+          className="mt-10 flex flex-wrap gap-3 border-b border-[#E4D8C7] pb-4"
           role="tablist"
           aria-label="Filtrar talleres por categoría"
         >
@@ -63,10 +64,10 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
             role="tab"
             aria-selected={selectedCategory === 'todos'}
             onClick={() => setSelectedCategory('todos')}
-            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+            className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
               selectedCategory === 'todos'
-                ? 'bg-[#5D4D41] text-[#FAF7F2] dark:bg-[#E8D2C8] dark:text-[#1A1512]'
-                : 'border border-[#D4C3AE] bg-transparent text-[#5D4D41] hover:border-[#5D4D41] dark:border-[#453A32] dark:text-[#D9CCC0] dark:hover:border-[#E8D2C8]'
+                ? 'border-[#5D4D41] text-[#2E2620]'
+                : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
             }`}
           >
             Todos
@@ -78,10 +79,10 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
               role="tab"
               aria-selected={selectedCategory === category.id}
               onClick={() => setSelectedCategory(category.id)}
-              className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+              className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
                 selectedCategory === category.id
-                  ? 'bg-[#5D4D41] text-[#FAF7F2] dark:bg-[#E8D2C8] dark:text-[#1A1512]'
-                  : 'border border-[#D4C3AE] bg-transparent text-[#5D4D41] hover:border-[#5D4D41] dark:border-[#453A32] dark:text-[#D9CCC0] dark:hover:border-[#E8D2C8]'
+                  ? 'border-[#5D4D41] text-[#2E2620]'
+                  : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
               }`}
             >
               {category.label}
@@ -119,18 +120,19 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
               type="button"
               onClick={() => setActiveWorkshop(null)}
               aria-label="Cerrar detalle del taller"
-              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#FAF7F2]/90 text-[#2E2620] shadow-sm transition-colors hover:bg-[#E4D8C7] dark:bg-[#2B231E]/95 dark:text-[#F4EDE4]"
+              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#D4C3AE] bg-[#FAF7F2]/95 text-[#2E2620] shadow-sm transition-colors hover:bg-[#E4D8C7]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="md:col-span-5">
-              <img
-                src={activeWorkshop.image}
-                alt={activeWorkshop.imageAlt}
-                className="h-64 w-full object-cover md:h-full"
-              />
-            </div>
+            <ClickableImage
+              src={activeWorkshop.image}
+              alt={activeWorkshop.imageAlt}
+              caption={activeWorkshop.title}
+              label={activeWorkshop.categoryLabel}
+              containerClassName="h-64 w-full md:col-span-5 md:h-full"
+              className="h-full w-full object-cover"
+            />
 
             <div className="flex flex-col justify-between p-7 sm:p-10 md:col-span-7">
               <div>
@@ -189,7 +191,7 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
                     setActiveWorkshop(null);
                     onReserveClick(title);
                   }}
-                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] dark:bg-[#E8D2C8] dark:text-[#1A1512]"
+                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
                 >
                   Reservar este taller
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -197,7 +199,7 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
                 <Link
                   to={`/talleres/${activeWorkshop.slug}`}
                   onClick={() => setActiveWorkshop(null)}
-                  className="btn-editorial inline-flex items-center justify-center rounded-full border border-[#D4C3AE] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] dark:border-[#453A32] dark:text-[#E8D2C8]"
+                  className="btn-editorial inline-flex items-center justify-center border border-[#D4C3AE] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   Ver página del taller
                 </Link>
@@ -224,43 +226,42 @@ function WorkshopCard({
   return (
     <article
       ref={cardReveal.ref}
-      className={`reveal group flex flex-col overflow-hidden bg-[#FAF7F2] transition-all duration-500 hover:shadow-[0_24px_54px_rgba(46,38,32,0.09)] dark:bg-[#1A1512] dark:hover:shadow-[0_24px_54px_rgba(0,0,0,0.45)] ${
+      className={`reveal group flex flex-col overflow-hidden bg-[#FAF7F2] transition-all duration-500 hover:shadow-[0_24px_54px_rgba(46,38,32,0.09)] ${
         cardReveal.isVisible ? 'is-visible' : ''
       }`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#E4D8C7] dark:bg-[#2B231E]">
-        <img
-          src={workshop.image}
-          alt={workshop.imageAlt}
-          loading="lazy"
-          decoding="async"
-          className="editorial-image-zoom h-full w-full object-cover"
-        />
-        <span className="absolute top-4 left-4 rounded-full bg-[#FAF7F2]/92 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#5D4D41] backdrop-blur-sm dark:bg-[#1A1512]/90 dark:text-[#E8D2C8]">
-          {workshop.categoryLabel}
-        </span>
-      </div>
+      <ClickableImage
+        src={workshop.image}
+        alt={workshop.imageAlt}
+        caption={workshop.title}
+        label={workshop.categoryLabel}
+        containerClassName="aspect-[4/3] bg-[#E4D8C7]"
+        className="editorial-image-zoom h-full w-full object-cover"
+      />
 
       <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">
         <div>
-          <h3 className="font-editorial text-3xl font-normal text-[#2E2620] transition-colors duration-300 group-hover:text-[#5D4D41] dark:text-[#F4EDE4] dark:group-hover:text-[#E8D2C8]">
-            <Link to={`/talleres/${workshop.slug}`} className="hover:underline underline-offset-4">
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#7E8C74]">
+            {workshop.categoryLabel}
+          </span>
+          <h3 className="mt-1.5 font-editorial text-3xl font-normal text-[#2E2620] transition-colors duration-300 group-hover:text-[#5D4D41]">
+            <Link to={`/talleres/${workshop.slug}`} className="underline-offset-4 hover:underline">
               {workshop.title}
             </Link>
           </h3>
-          <p className="mt-1.5 font-editorial text-base italic text-[#B66D50] dark:text-[#D99579]">
+          <p className="mt-1.5 font-editorial text-base italic text-[#B66D50]">
             {workshop.subtitle}
           </p>
-          <p className="mt-4 text-sm leading-[1.8] font-light text-[#6C5E53] dark:text-[#BFB1A4]">
+          <p className="mt-4 text-sm leading-[1.8] font-light text-[#6C5E53]">
             {workshop.shortDescription}
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E4D8C7]/80 pt-6 dark:border-[#362D27]">
+        <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E4D8C7]/80 pt-6">
           <button
             type="button"
             onClick={onReserve}
-            className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] dark:bg-[#E8D2C8] dark:text-[#1A1512] dark:hover:bg-[#FAF7F2]"
+            className="btn-editorial inline-flex cursor-pointer items-center gap-2 bg-[#5D4D41] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
           >
             Reservar
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -268,7 +269,7 @@ function WorkshopCard({
           <button
             type="button"
             onClick={onOpenDetails}
-            className="btn-editorial cursor-pointer rounded-full border border-[#D4C3AE] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] hover:text-[#2E2620] dark:border-[#453A32] dark:text-[#D9CCC0] dark:hover:border-[#E8D2C8] dark:hover:text-[#FAF7F2]"
+            className="btn-editorial cursor-pointer border border-[#D4C3AE] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] hover:text-[#2E2620]"
           >
             Conocer más
           </button>

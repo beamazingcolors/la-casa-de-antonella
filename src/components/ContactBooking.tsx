@@ -215,7 +215,7 @@ export function ContactBooking({
                   rel="noopener noreferrer"
                   className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#F2EBE0]/60 p-4 transition-all hover:border-[#7E8C74] hover:bg-[#F2EBE0]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7E8C74] text-[#FAF7F2]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#7E8C74] text-[#FAF7F2]">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -236,7 +236,7 @@ export function ContactBooking({
                   href={BRAND_CONFIG.phone.telHref}
                   className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2EBE0] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#F2EBE0] text-[#5D4D41]">
                     <Phone className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -256,7 +256,7 @@ export function ContactBooking({
                   rel="noopener noreferrer"
                   className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8D2C8] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8D2C8] text-[#5D4D41]">
                     <InstagramIcon className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -276,7 +276,7 @@ export function ContactBooking({
                   rel="noopener noreferrer"
                   className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E4D8C7] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#E4D8C7] text-[#5D4D41]">
                     <InstagramIcon className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -291,7 +291,7 @@ export function ContactBooking({
                 </a>
 
                 <div className="flex items-start gap-4 p-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2EBE0] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#F2EBE0] text-[#5D4D41]">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
@@ -324,7 +324,7 @@ export function ContactBooking({
                     al {BRAND_CONFIG.phone.display}.
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E9EDE6] px-3 py-1 text-[11px] font-medium text-[#55634C]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 border-l-2 border-[#7E8C74] pl-2.5 text-[11px] font-medium text-[#55634C]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   {rateLimit.remaining}/{rateLimit.maxRequests} solicitudes disp.
                 </span>
@@ -515,7 +515,7 @@ export function ContactBooking({
                 <button
                   type="submit"
                   disabled={!rateLimit.allowed}
-                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#5D4D41] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] disabled:cursor-not-allowed disabled:opacity-55"
+                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 bg-[#5D4D41] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] disabled:cursor-not-allowed disabled:opacity-55"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {rateLimit.allowed
@@ -526,7 +526,7 @@ export function ContactBooking({
                 <button
                   type="button"
                   onClick={handleCopyForInstagram}
-                  className="btn-editorial inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#D4C3AE] bg-[#FAF7F2] px-5 py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
+                  className="btn-editorial inline-flex cursor-pointer items-center justify-center gap-2 border border-[#D4C3AE] bg-[#FAF7F2] px-5 py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   {copied ? (
                     <>

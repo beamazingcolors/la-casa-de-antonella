@@ -34,7 +34,7 @@ export function CookieBanner() {
       className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-xl border border-[#D4C3AE] bg-[#FAF7F2]/98 p-5 shadow-[0_20px_50px_rgba(46,38,32,0.18)] backdrop-blur-md dark:border-[#453A32] dark:bg-[#221C18]/98 sm:right-auto sm:left-6 sm:bottom-6 sm:p-6"
     >
       <div className="flex items-start gap-3.5">
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2EBE0] text-[#5D4D41] dark:bg-[#312822] dark:text-[#E8D2C8]">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-[#F2EBE0] text-[#5D4D41]">
           <Cookie className="h-4 w-4" aria-hidden="true" />
         </span>
 
@@ -60,14 +60,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => handleChoice(true)}
-              className="btn-editorial cursor-pointer rounded-full bg-[#5D4D41] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#43372E] dark:bg-[#E8D2C8] dark:text-[#1A1512]"
+              className="btn-editorial cursor-pointer bg-[#5D4D41] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#43372E]"
             >
               Aceptar todas
             </button>
             <button
               type="button"
               onClick={() => handleChoice(false)}
-              className="btn-editorial cursor-pointer rounded-full border border-[#D4C3AE] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41] dark:border-[#4A3E36] dark:text-[#D9CCC0] dark:hover:border-[#E8D2C8]"
+              className="btn-editorial cursor-pointer border border-[#D4C3AE] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
             >
               Solo esenciales
             </button>

@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { BotanicalMark } from './BrandEmblem';
+import { ClickableImage } from './ClickableImage';
 import { assetUrl } from '../utils/assets';
 
 interface EssenceProps {
@@ -28,20 +29,20 @@ const PILLARS = [
 
 const ATMOSPHERE_VIGNETTES = [
   {
-    image: assetUrl('images/taller-calabaza-hoja.jpg'),
-    alt: 'Mesa real del Taller Calabaza Floral con guía impresa de La Casa de Antonella',
+    image: assetUrl('images/editorial-manos-flores.jpg'),
+    alt: 'Manos trabajando con flores frescas y follaje en La Casa de Antonella',
     title: 'Talleres con La Casa de Antonella',
     caption: 'Materiales preparados, guía paso a paso y mesas cálidas para disfrutar sin prisa.',
   },
   {
-    image: assetUrl('images/evento-mesa-salvia.jpg'),
-    alt: 'Montaje real de mesa con gasa verde salvia, copas y cubertería dorada de Eventos Antonella',
+    image: assetUrl('images/ig-mauve-detalle.jpg'),
+    alt: 'Detalle real de papelería, cristalería y decoración floral de Eventos Antonella',
     title: 'Montaje con Eventos Antonella',
     caption: 'Mobiliario, cristalería, mantelería y diseño floral curado para cada ocasión.',
   },
   {
-    image: assetUrl('images/evento-mesa-postres.jpg'),
-    alt: 'Mesa de postres, cupcakes y pastel temático de Eventos Antonella',
+    image: assetUrl('images/editorial-banquete.jpg'),
+    alt: 'Mesa larga vestida con servicio de banquete y flores para celebración privada',
     title: 'Catering y mesas de postres',
     caption: 'Desde coffee break y charcutería hasta estaciones de postres y banquetes completos.',
   },
@@ -103,12 +104,13 @@ export function Essence({ standalone = false }: EssenceProps) {
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-[420px] space-y-3 lg:ml-auto lg:mr-0">
               <div className="overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
-                <img
-                  src={assetUrl('images/taller-anfitrionas.jpg')}
-                  alt="Anfitrionas de La Casa de Antonella y Eventos Antonella en taller real en Cancún"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover"
+                <ClickableImage
+                  src={assetUrl('images/ig-joyero-bienvenida.jpg')}
+                  alt="Mesa real de pintura en joyeros con folleto de bienvenida de La Casa de Antonella"
+                  caption="Experiencia creativa de bienvenida en La Casa de Antonella"
+                  label="La Casa de Antonella"
+                  containerClassName="aspect-[4/3] w-full"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <p className="text-right text-[11px] font-light tracking-[0.06em] text-[#6C5E53]">
@@ -171,15 +173,14 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
               {ATMOSPHERE_VIGNETTES.map((item) => (
                 <article key={item.title} className="group">
-                  <div className="overflow-hidden bg-[#E4D8C7]">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="editorial-image-zoom aspect-[16/10] w-full object-cover"
-                    />
-                  </div>
+                  <ClickableImage
+                    src={item.image}
+                    alt={item.alt}
+                    caption={item.caption}
+                    label={item.title}
+                    containerClassName="aspect-[16/10] w-full bg-[#E4D8C7]"
+                    className="editorial-image-zoom h-full w-full object-cover"
+                  />
                   <h3 className="mt-3.5 font-editorial text-2xl font-normal text-[#2E2620]">
                     {item.title}
                   </h3>
@@ -193,14 +194,14 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <Link
                 to="/talleres"
-                className="btn-editorial inline-flex items-center gap-2.5 rounded-full bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2.5 bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Explorar Talleres
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/eventos"
-                className="btn-editorial inline-flex items-center gap-2 rounded-full border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+                className="btn-editorial inline-flex items-center gap-2 border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
                 Explorar Eventos y Catering
               </Link>

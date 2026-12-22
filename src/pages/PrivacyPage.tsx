@@ -87,14 +87,14 @@ export function PrivacyPage() {
                 <button
                   type="button"
                   onClick={() => handleSave(true)}
-                  className="btn-editorial cursor-pointer rounded-full bg-[#5D4D41] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] dark:bg-[#E8D2C8] dark:text-[#1A1512]"
+                  className="btn-editorial cursor-pointer bg-[#5D4D41] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#43372E]"
                 >
                   Permitir analítica
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSave(false)}
-                  className="btn-editorial cursor-pointer rounded-full border border-[#D4C3AE] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] dark:border-[#453A32] dark:text-[#D9CCC0]"
+                  className="btn-editorial cursor-pointer border border-[#D4C3AE] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   Mantener solo esenciales
                 </button>

@@ -13,8 +13,7 @@ export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
 ];
 
 /**
- * Catálogo modular de La Casa de Antonella (Talleres creativos).
- * Ilustrado con fotografías reales de nuestros talleres en Cancún.
+ * Catálogo de La Casa de Antonella con fotografías únicas de Instagram y Drive.
  */
 export const WORKSHOPS: Workshop[] = [
   {
@@ -34,8 +33,8 @@ export const WORKSHOPS: Workshop[] = [
       'Una experiencia guiada paso a paso para disfrutar con calma',
     ],
     idealFor: 'Amantes de las flores, la estética natural y los detalles hechos a mano.',
-    image: assetUrl('images/taller-flores-otono.jpg'),
-    imageAlt: 'Flores frescas de temporada y arreglos del taller floral de La Casa de Antonella',
+    image: assetUrl('images/ig-ramos-flores.jpg'),
+    imageAlt: 'Participantes reales del taller de diseño floral sosteniendo sus ramos en La Casa de Antonella',
     featured: true,
   },
   {
@@ -46,7 +45,7 @@ export const WORKSHOPS: Workshop[] = [
     title: 'Ediciones de temporada y autor',
     subtitle: 'Calabaza floral, resina creativa y encuentros temáticos',
     shortDescription:
-      'Propuestas cambiantes según la estación —como nuestro Taller Calabaza Floral o sesiones de resina— diseñadas para sorprender.',
+      'Propuestas cambiantes según la estación, como nuestro Taller Calabaza Floral o sesiones de resina, diseñadas para sorprender.',
     fullDescription:
       'A lo largo del año creamos sesiones especiales que celebran cada temporada y colaboraciones con espacios locales. Desde nuestro Taller Calabaza Floral hasta talleres de resina creativa o celebraciones temáticas, cada encuentro se prepara con guía impresa, materiales listos y atención cercana.',
     experienceHighlights: [
@@ -76,8 +75,8 @@ export const WORKSHOPS: Workshop[] = [
       'Una obra creada por ti para llevar a casa y recordar la tarde',
     ],
     idealFor: 'Quienes desean regalarse una pausa artística, solas o acompañadas.',
-    image: assetUrl('images/taller-anfitrionas.jpg'),
-    imageAlt: 'Anfitrionas de La Casa de Antonella junto al caballete de bienvenida del taller',
+    image: assetUrl('images/editorial-pintura.jpg'),
+    imageAlt: 'Mesa de taller de pintura con paleta, acuarela, pinceles y luz natural',
     featured: true,
   },
   {
@@ -97,8 +96,8 @@ export const WORKSHOPS: Workshop[] = [
       'Atención personalizada de nuestro equipo durante toda la sesión',
     ],
     idealFor: 'Grupos de amigas, equipos de trabajo y anfitrionas amantes de los detalles.',
-    image: assetUrl('images/taller-comunidad.jpg'),
-    imageAlt: 'Participantes compartiendo y creando arreglos florales en taller grupal de La Casa de Antonella',
+    image: assetUrl('images/taller-anfitrionas.jpg'),
+    imageAlt: 'Anfitrionas de La Casa de Antonella junto al caballete de bienvenida del taller',
     featured: true,
   },
 ];

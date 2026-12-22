@@ -44,7 +44,7 @@ export function Faq({ onAskClick, standalone = false }: FaqProps) {
               <button
                 type="button"
                 onClick={onAskClick}
-                className="btn-editorial cursor-pointer rounded-full border border-[#5D4D41] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:bg-[#5D4D41] hover:text-[#FAF7F2] dark:border-[#E8D2C8] dark:text-[#E8D2C8] dark:hover:bg-[#E8D2C8] dark:hover:text-[#1A1512]"
+                className="btn-editorial cursor-pointer border border-[#5D4D41] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:bg-[#5D4D41] hover:text-[#FAF7F2]"
               >
                 Escríbenos tus dudas
               </button>
@@ -67,9 +67,9 @@ export function Faq({ onAskClick, standalone = false }: FaqProps) {
                         {item.question}
                       </span>
                       <span
-                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4C3AE] text-[#5D4D41] transition-transform duration-300 dark:border-[#4A3E36] dark:text-[#E8D2C8] ${
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#D4C3AE] text-[#5D4D41] transition-transform duration-300 ${
                           isOpen
-                            ? 'rotate-45 border-[#5D4D41] bg-[#5D4D41] text-[#FAF7F2] dark:border-[#E8D2C8] dark:bg-[#E8D2C8] dark:text-[#1A1512]'
+                            ? 'rotate-45 border-[#5D4D41] bg-[#5D4D41] text-[#FAF7F2]'
                             : ''
                         }`}
                         aria-hidden="true"

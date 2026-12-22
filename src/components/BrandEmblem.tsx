@@ -5,8 +5,8 @@ interface BrandEmblemProps {
 }
 
 /**
- * Sello editorial unificado para La Casa de Antonella (Talleres)
- * y Eventos Antonella (Eventos y Catering).
+ * Sello editorial unificado fiel a la tipografía oficial de @lacasadeantonellamx:
+ * serif clásico (Cormorant Garamond) + sans-serif limpia en mayúsculas espaciadas.
  */
 export function BrandEmblem({
   variant = 'wordmark',
@@ -14,13 +14,13 @@ export function BrandEmblem({
   className = '',
 }: BrandEmblemProps) {
   const fillColor = light ? '#FAF7F2' : '#5D4D41';
-  const subColor = light ? 'rgba(250, 247, 242, 0.8)' : '#7C6C60';
+  const subColor = light ? 'rgba(250, 247, 242, 0.82)' : '#7C6C60';
   const accentColor = light ? '#E8D2C8' : '#B66D50';
 
   if (variant === 'badge') {
     return (
       <div
-        className={`inline-flex h-20 w-20 flex-col items-center justify-center rounded-full bg-[#5D4D41] text-[#FAF7F2] shadow-sm ${className}`}
+        className={`inline-flex h-20 w-20 flex-col items-center justify-center bg-[#5D4D41] text-[#FAF7F2] shadow-sm ${className}`}
         aria-label="La Casa de Antonella y Eventos Antonella"
       >
         <BotanicalMark className="mb-1 h-3.5 w-6" color="#FAF7F2" />
@@ -31,7 +31,7 @@ export function BrandEmblem({
           ANTONELLA
         </span>
         <span className="mt-0.5 text-[4.5px] uppercase tracking-[0.2em] opacity-80">
-          Talleres &amp; Eventos
+          Talleres y Eventos
         </span>
       </div>
     );
@@ -55,7 +55,7 @@ export function BrandEmblem({
         ANTONELLA
       </span>
       <span
-        className="mt-1 text-[6.5px] font-medium uppercase tracking-[0.24em] sm:text-[7px]"
+        className="mt-1 text-[6.5px] font-medium uppercase tracking-[0.22em] sm:text-[7px]"
         style={{ color: subColor }}
       >
         Talleres <span style={{ color: accentColor }}>|</span> Eventos Antonella

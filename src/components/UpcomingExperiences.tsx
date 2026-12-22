@@ -5,6 +5,7 @@ import { BRAND_CONFIG } from '../config/brand';
 import type { UpcomingType } from '../types/experience';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { InstagramIcon } from './BrandEmblem';
+import { ClickableImage } from './ClickableImage';
 
 interface UpcomingExperiencesProps {
   onReserveClick: (experienceTitle: string) => void;
@@ -64,16 +65,16 @@ export function UpcomingExperiences({
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
+        <div className="mt-10 flex flex-wrap gap-5 border-b border-[#E4D8C7] pb-4">
           {UPCOMING_FILTERS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`btn-editorial cursor-pointer rounded-full px-4 py-2 text-xs font-medium tracking-[0.1em] ${
+              className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.12em] transition-colors ${
                 filter === tab.id
-                  ? 'bg-[#5D4D41] text-[#FAF7F2]'
-                  : 'bg-[#F2EBE0] text-[#5D4D41] hover:bg-[#E4D8C7]'
+                  ? 'border-[#5D4D41] text-[#2E2620]'
+                  : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
               }`}
             >
               {tab.label}
@@ -92,15 +93,14 @@ export function UpcomingExperiences({
               key={item.id}
               className="group grid grid-cols-1 overflow-hidden border border-[#E4D8C7] bg-[#FAF7F2] transition-all duration-400 hover:border-[#C49589] hover:shadow-[0_18px_40px_rgba(46,38,32,0.06)] sm:grid-cols-12"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#E4D8C7] sm:col-span-5 sm:aspect-auto">
-                <img
-                  src={item.image}
-                  alt={item.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="editorial-image-zoom h-full w-full object-cover"
-                />
-              </div>
+              <ClickableImage
+                src={item.image}
+                alt={item.imageAlt}
+                caption={item.title}
+                label={`${item.typeLabel} — ${item.categoryLabel}`}
+                containerClassName="aspect-[4/3] bg-[#E4D8C7] sm:col-span-5 sm:aspect-auto"
+                className="editorial-image-zoom h-full w-full object-cover"
+              />
 
               <div className="flex flex-col justify-between p-6 sm:col-span-7 sm:p-7">
                 <div>
@@ -118,12 +118,10 @@ export function UpcomingExperiences({
                     {item.summary}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9EDE6] px-3 py-1 text-[11px] font-medium text-[#55634C]">
-                      <Calendar className="h-3 w-3" />
-                      {item.dateLabel ?? item.statusLabel}
-                    </span>
-                  </div>
+                  <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#55634C]">
+                    <Calendar className="h-3.5 w-3.5 shrink-0" />
+                    <span>{item.dateLabel ?? item.statusLabel}</span>
+                  </p>
                 </div>
 
                 <div className="mt-6 border-t border-[#E4D8C7]/70 pt-4">

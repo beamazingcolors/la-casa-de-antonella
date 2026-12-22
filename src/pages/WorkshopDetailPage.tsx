@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { WORKSHOPS } from '../data/workshops';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { ClickableImage } from '../components/ClickableImage';
 import { NotFoundPage } from './NotFoundPage';
 import type { VisitMode } from '../types/experience';
 
@@ -38,13 +39,14 @@ export function WorkshopDetailPage({ onReserveClick }: WorkshopDetailPageProps) 
         </Link>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <div className="overflow-hidden bg-[#E4D8C7] dark:bg-[#2B231E] lg:col-span-5">
-            <img
-              src={workshop.image}
-              alt={workshop.imageAlt}
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </div>
+          <ClickableImage
+            src={workshop.image}
+            alt={workshop.imageAlt}
+            caption={workshop.title}
+            label={workshop.categoryLabel}
+            containerClassName="aspect-[4/5] bg-[#E4D8C7] lg:col-span-5"
+            className="h-full w-full object-cover"
+          />
 
           <div className="lg:col-span-7 lg:pl-4">
             <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74] dark:text-[#A4B598]">
@@ -94,14 +96,14 @@ export function WorkshopDetailPage({ onReserveClick }: WorkshopDetailPageProps) 
               <button
                 type="button"
                 onClick={() => onReserveClick(workshop.title, 'taller-individual')}
-                className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex cursor-pointer items-center gap-2 bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Reservar este taller
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
               <Link
                 to="/eventos"
-                className="btn-editorial inline-flex items-center rounded-full border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+                className="btn-editorial inline-flex items-center border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
                 Pedir con evento o catering
               </Link>

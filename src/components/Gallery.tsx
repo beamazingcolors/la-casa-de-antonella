@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { BRAND_CONFIG } from '../config/brand';
-import type { BrandLine, GalleryItem } from '../types/experience';
+import type { BrandLine } from '../types/experience';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { InstagramIcon } from './BrandEmblem';
+import { ClickableImage } from './ClickableImage';
 
 interface GalleryProps {
   standalone?: boolean;
@@ -12,7 +13,6 @@ interface GalleryProps {
 
 export function Gallery({ standalone = false }: GalleryProps) {
   const [filter, setFilter] = useState<'todo' | BrandLine>('todo');
-  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const headerReveal = useScrollReveal();
   const gridReveal = useScrollReveal(0.08);
   const HeadingTag = standalone ? 'h1' : 'h2';
@@ -50,14 +50,14 @@ export function Gallery({ standalone = false }: GalleryProps) {
         </div>
 
         {/* Filtro por marca: Todo / Talleres / Eventos y Catering */}
-        <div className="mt-10 flex flex-wrap gap-2.5 border-b border-[#E4D8C7] pb-6">
+        <div className="mt-10 flex flex-wrap gap-6 border-b border-[#E4D8C7] pb-4">
           <button
             type="button"
             onClick={() => setFilter('todo')}
-            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+            className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
               filter === 'todo'
-                ? 'bg-[#5D4D41] text-[#FAF7F2]'
-                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+                ? 'border-[#5D4D41] text-[#2E2620]'
+                : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
             }`}
           >
             Todo
@@ -65,10 +65,10 @@ export function Gallery({ standalone = false }: GalleryProps) {
           <button
             type="button"
             onClick={() => setFilter('talleres')}
-            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+            className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
               filter === 'talleres'
-                ? 'bg-[#5D4D41] text-[#FAF7F2]'
-                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+                ? 'border-[#5D4D41] text-[#2E2620]'
+                : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
             }`}
           >
             Talleres — La Casa de Antonella
@@ -76,10 +76,10 @@ export function Gallery({ standalone = false }: GalleryProps) {
           <button
             type="button"
             onClick={() => setFilter('eventos')}
-            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+            className={`cursor-pointer border-b-2 pb-1.5 px-1 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
               filter === 'eventos'
-                ? 'bg-[#5D4D41] text-[#FAF7F2]'
-                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+                ? 'border-[#5D4D41] text-[#2E2620]'
+                : 'border-transparent text-[#7C6C60] hover:text-[#2E2620]'
             }`}
           >
             Eventos y Catering — Eventos Antonella
@@ -94,20 +94,15 @@ export function Gallery({ standalone = false }: GalleryProps) {
           }`}
         >
           {items.map((item) => (
-            <figure
-              key={item.id}
-              onClick={() => setSelectedItem(item)}
-              className="group relative cursor-pointer overflow-hidden bg-[#F2EBE0]"
-            >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#E4D8C7]">
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="editorial-image-zoom h-full w-full object-cover"
-                />
-              </div>
+            <figure key={item.id} className="group relative overflow-hidden bg-[#F2EBE0]">
+              <ClickableImage
+                src={item.image}
+                alt={item.alt}
+                caption={item.caption}
+                label={`${item.brandLabel} — ${item.category}`}
+                containerClassName="aspect-[4/3] w-full bg-[#E4D8C7]"
+                className="editorial-image-zoom h-full w-full object-cover"
+              />
               <figcaption className="p-5">
                 <div className="flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7E8C74]">
                   <span>{item.brandLabel}</span>
@@ -142,7 +137,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
                 href={BRAND_CONFIG.instagram.workshops.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2 bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Seguir Talleres
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -169,7 +164,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
                 href={BRAND_CONFIG.instagram.events.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2 bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Seguir Eventos
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -178,45 +173,6 @@ export function Gallery({ standalone = false }: GalleryProps) {
           </div>
         </div>
       </div>
-
-      {/* Lightbox minimalista */}
-      {selectedItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E2620]/85 p-4 backdrop-blur-sm sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedItem.caption}
-          onClick={() => setSelectedItem(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedItem(null)}
-            aria-label="Cerrar imagen"
-            className="absolute top-5 right-5 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#FAF7F2]/15 text-[#FAF7F2] transition-colors hover:bg-[#FAF7F2]/25"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          <div
-            className="max-h-[88vh] max-w-4xl overflow-hidden bg-[#FAF7F2]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={selectedItem.image}
-              alt={selectedItem.alt}
-              className="max-h-[74vh] w-full bg-[#2E2620] object-contain"
-            />
-            <div className="flex items-center justify-between gap-4 px-6 py-4">
-              <div>
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#7E8C74]">
-                  {selectedItem.brandLabel} — {selectedItem.category}
-                </span>
-                <p className="font-editorial text-xl text-[#2E2620]">{selectedItem.caption}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

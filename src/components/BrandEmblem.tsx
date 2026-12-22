@@ -5,9 +5,8 @@ interface BrandEmblemProps {
 }
 
 /**
- * Identidad visual inspirada directamente en el emblema real de @lacasadeantonellamx:
- * símbolo botánico simétrico de cuatro pétalos, tipografía serif ligera con
- * "LA CASA DE" y "ANTONELLA", y subtítulo "TALLERES Y EVENTOS PETIT".
+ * Sello editorial unificado para La Casa de Antonella (Talleres)
+ * y Eventos Antonella (Eventos y Catering).
  */
 export function BrandEmblem({
   variant = 'wordmark',
@@ -15,23 +14,24 @@ export function BrandEmblem({
   className = '',
 }: BrandEmblemProps) {
   const fillColor = light ? '#FAF7F2' : '#5D4D41';
-  const subColor = light ? 'rgba(250, 247, 242, 0.78)' : '#7C6C60';
+  const subColor = light ? 'rgba(250, 247, 242, 0.8)' : '#7C6C60';
+  const accentColor = light ? '#E8D2C8' : '#B66D50';
 
   if (variant === 'badge') {
     return (
       <div
         className={`inline-flex h-20 w-20 flex-col items-center justify-center rounded-full bg-[#5D4D41] text-[#FAF7F2] shadow-sm ${className}`}
-        aria-label="La Casa de Antonella — Talleres y Eventos Petit"
+        aria-label="La Casa de Antonella y Eventos Antonella"
       >
         <BotanicalMark className="mb-1 h-3.5 w-6" color="#FAF7F2" />
-        <span className="font-editorial text-[7px] tracking-[0.22em] opacity-90">
+        <span className="font-editorial text-[6.5px] tracking-[0.2em] opacity-90">
           LA CASA DE
         </span>
-        <span className="font-editorial text-[11px] leading-tight tracking-[0.14em]">
+        <span className="font-editorial text-[10.5px] leading-tight tracking-[0.14em]">
           ANTONELLA
         </span>
-        <span className="mt-0.5 text-[4.5px] uppercase tracking-[0.22em] opacity-75">
-          Talleres y eventos petit
+        <span className="mt-0.5 text-[4.5px] uppercase tracking-[0.2em] opacity-80">
+          Talleres &amp; Eventos
         </span>
       </div>
     );
@@ -44,9 +44,9 @@ export function BrandEmblem({
         className="flex items-baseline gap-1 font-editorial leading-none tracking-[0.16em]"
         style={{ color: fillColor }}
       >
-        <span className="text-[9px] font-normal opacity-85">LA</span>
-        <span className="text-[13px] font-medium sm:text-[14px]">CASA</span>
-        <span className="text-[9px] font-normal opacity-85">DE</span>
+        <span className="text-[8.5px] font-normal opacity-85">LA</span>
+        <span className="text-[12.5px] font-medium sm:text-[13.5px]">CASA</span>
+        <span className="text-[8.5px] font-normal opacity-85">DE</span>
       </div>
       <span
         className="font-editorial text-[17px] font-normal leading-none tracking-[0.16em] sm:text-[19px]"
@@ -55,10 +55,10 @@ export function BrandEmblem({
         ANTONELLA
       </span>
       <span
-        className="mt-1 text-[7px] font-medium uppercase tracking-[0.28em]"
+        className="mt-1 text-[6.5px] font-medium uppercase tracking-[0.24em] sm:text-[7px]"
         style={{ color: subColor }}
       >
-        Talleres y eventos petit
+        Talleres <span style={{ color: accentColor }}>|</span> Eventos Antonella
       </span>
     </div>
   );

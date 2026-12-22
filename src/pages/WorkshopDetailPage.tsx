@@ -93,17 +93,17 @@ export function WorkshopDetailPage({ onReserveClick }: WorkshopDetailPageProps) 
             <div className="mt-9 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => onReserveClick(workshop.title, 'individual')}
-                className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] dark:bg-[#E8D2C8] dark:text-[#1A1512]"
+                onClick={() => onReserveClick(workshop.title, 'taller-individual')}
+                className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Reservar este taller
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
               <Link
-                to="/experiencias-privadas"
-                className="btn-editorial inline-flex items-center rounded-full border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] dark:border-[#453A32] dark:text-[#D9CCC0]"
+                to="/eventos"
+                className="btn-editorial inline-flex items-center rounded-full border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
-                Solicitarlo en evento privado
+                Pedir con evento o catering
               </Link>
             </div>
           </div>

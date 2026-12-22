@@ -30,12 +30,12 @@ function ScrollToTopOnRouteChange() {
 
 export function App() {
   const [selectedExperience, setSelectedExperience] = useState('Próximos talleres disponibles');
-  const [selectedVisitMode, setSelectedVisitMode] = useState<VisitMode>('individual');
+  const [selectedVisitMode, setSelectedVisitMode] = useState<VisitMode>('taller-individual');
   const location = useLocation();
   const navigate = useNavigate();
 
   const handleReserveClick = useCallback(
-    (experienceTitle?: string, visitMode: VisitMode = 'individual') => {
+    (experienceTitle?: string, visitMode: VisitMode = 'taller-individual') => {
       if (experienceTitle) {
         setSelectedExperience(experienceTitle);
       }
@@ -54,14 +54,11 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#2E2620]">
       <ScrollToTopOnRouteChange />
-      <Navbar onReserveClick={(exp) => handleReserveClick(exp, 'individual')} />
+      <Navbar onReserveClick={(exp) => handleReserveClick(exp, 'taller-individual')} />
 
       <main>
         <Routes>
-          <Route
-            path="/"
-            element={<HomePage onReserveClick={handleReserveClick} />}
-          />
+          <Route path="/" element={<HomePage />} />
           <Route path="/esencia" element={<EssencePage />} />
           <Route
             path="/talleres"
@@ -74,6 +71,10 @@ export function App() {
           <Route
             path="/proximas-experiencias"
             element={<UpcomingPage onReserveClick={handleReserveClick} />}
+          />
+          <Route
+            path="/eventos"
+            element={<PrivateEventsPage onReserveClick={handleReserveClick} />}
           />
           <Route
             path="/experiencias-privadas"

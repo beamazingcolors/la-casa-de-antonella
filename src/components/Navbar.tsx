@@ -11,8 +11,8 @@ interface NavbarProps {
 const NAV_LINKS = [
   { to: '/esencia', label: 'Esencia' },
   { to: '/talleres', label: 'Talleres' },
+  { to: '/eventos', label: 'Eventos y Catering' },
   { to: '/proximas-experiencias', label: 'Próximas' },
-  { to: '/experiencias-privadas', label: 'Privados' },
   { to: '/galeria', label: 'Galería' },
   { to: '/preguntas-frecuentes', label: 'Preguntas' },
   { to: '/contacto', label: 'Contacto' },
@@ -52,7 +52,7 @@ export function Navbar({ onReserveClick }: NavbarProps) {
             ? 'border-b border-[#E4D8C7] bg-[#FAF7F2] py-3'
             : !transparentOverHero
               ? 'border-b border-[#E4D8C7]/80 bg-[#FAF7F2]/95 py-3 shadow-[0_6px_28px_rgba(46,38,32,0.06)] backdrop-blur-md'
-              : 'bg-gradient-to-b from-[#2E2620]/55 via-[#2E2620]/22 to-transparent py-5'
+              : 'bg-gradient-to-b from-[#2E2620]/62 via-[#2E2620]/26 to-transparent py-5'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 xs:px-5 sm:px-8 lg:px-10">
@@ -60,14 +60,14 @@ export function Navbar({ onReserveClick }: NavbarProps) {
             to="/"
             onClick={() => setMobileOpen(false)}
             className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C49589]"
-            aria-label="Ir al inicio de La Casa de Antonella"
+            aria-label="Ir al inicio de La Casa de Antonella y Eventos Antonella"
           >
             <BrandEmblem light={transparentOverHero} />
           </Link>
 
           {/* Navegación escritorio */}
           <nav
-            className="hidden items-center gap-6 lg:flex xl:gap-7"
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
             aria-label="Navegación principal"
           >
             {NAV_LINKS.map((link) => (
@@ -75,11 +75,11 @@ export function Navbar({ onReserveClick }: NavbarProps) {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `relative py-1 text-[13px] font-normal tracking-[0.06em] transition-colors duration-300 ${
+                  `relative whitespace-nowrap py-1 text-[13px] font-normal tracking-[0.05em] transition-colors duration-300 ${
                     transparentOverHero
                       ? isActive
                         ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-[#E8D2C8]'
-                        : 'text-[#FAF7F2]/90 hover:text-white'
+                        : 'text-[#FAF7F2]/92 hover:text-white'
                       : isActive
                         ? 'text-[#B66D50] after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-[#B66D50]'
                         : 'text-[#5D4D41] hover:text-[#B66D50]'
@@ -123,7 +123,7 @@ export function Navbar({ onReserveClick }: NavbarProps) {
         </div>
       </header>
 
-      {/* Menú desplegable móvil (capa independiente totalmente opaca sobre cualquier sección) */}
+      {/* Menú desplegable móvil (capa opaca independiente sobre cualquier contenido) */}
       {mobileOpen && (
         <div
           role="dialog"
@@ -170,7 +170,7 @@ export function Navbar({ onReserveClick }: NavbarProps) {
               }}
               className="btn-editorial w-full cursor-pointer rounded-full bg-[#5D4D41] px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#43372E]"
             >
-              Reserva tu experiencia
+              Reservar o cotizar
             </button>
             <a
               href={BRAND_CONFIG.phone.telHref}

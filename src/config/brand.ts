@@ -1,9 +1,10 @@
 /**
- * Configuración centralizada de identidad, contacto real y canales públicos
- * de La Casa de Antonella (@lacasadeantonellamx).
+ * Configuración centralizada y unificada de:
+ * - La Casa de Antonella (@lacasadeantonellamx) — Talleres creativos
+ * - Eventos Antonella (@eventos_antonella25) — Eventos, mobiliario y catering
  *
- * Seguridad: aquí solo se leen variables públicas seguras (VITE_*).
- * Ninguna clave API privada ni credencial de servidor se incluye en el bundle.
+ * Ambos forman parte del mismo equipo en Cancún y comparten el mismo canal
+ * oficial de WhatsApp y teléfono: +52 477 792 7152.
  */
 
 const ENV_WHATSAPP =
@@ -17,12 +18,13 @@ const ENV_SITE_URL =
     : 'https://beamazingcolors.github.io/la-casa-de-antonella';
 
 export const BRAND_CONFIG = {
-  name: 'La Casa de Antonella',
-  shortName: 'Casa Antonella',
-  emblemSubtitle: 'Talleres y Eventos Petit',
-  slogan: 'Donde crear se vuelve experiencia',
-  bioTagline: 'Talleres, cursos y eventos íntimos',
-  bioPhilosophy: 'Arte, comunidad y momentos con intención.',
+  name: 'La Casa de Antonella & Eventos Antonella',
+  workshopsBrand: 'La Casa de Antonella',
+  eventsBrand: 'Eventos Antonella',
+  emblemSubtitle: 'Talleres, Eventos y Catering',
+  slogan: 'Donde crear y celebrar se vuelve experiencia',
+  bioTagline: 'Talleres creativos, eventos petit y catering',
+  bioPhilosophy: 'Arte, hospitalidad y momentos con intención.',
   siteUrl: ENV_SITE_URL,
   city: 'Cancún, Quintana Roo, México',
   shortLocation: 'Cancún, Quintana Roo',
@@ -32,24 +34,37 @@ export const BRAND_CONFIG = {
     telHref: 'tel:+524777927152',
   },
   instagram: {
-    handle: '@lacasadeantonellamx',
-    url: 'https://www.instagram.com/lacasadeantonellamx/',
-    highlights: [
-      { label: 'Arreglos', tone: '#E8D2C8' },
-      { label: 'Experiencias', tone: '#E4D8C7' },
-      { label: 'Eventos', tone: '#E8DFD1' },
-      { label: 'Talleres', tone: '#E6D4CC' },
-      { label: 'Colaboraciones', tone: '#E2E6DE' },
-    ],
+    workshops: {
+      brand: 'La Casa de Antonella',
+      handle: '@lacasadeantonellamx',
+      url: 'https://www.instagram.com/lacasadeantonellamx/',
+      highlights: [
+        { label: 'Arreglos', tone: '#E8D2C8' },
+        { label: 'Experiencias', tone: '#E4D8C7' },
+        { label: 'Talleres', tone: '#E6D4CC' },
+        { label: 'Colaboraciones', tone: '#E2E6DE' },
+      ],
+    },
+    events: {
+      brand: 'Eventos Antonella',
+      handle: '@eventos_antonella25',
+      url: 'https://www.instagram.com/eventos_antonella25/',
+      highlights: [
+        { label: 'Montaje de mesas', tone: '#E8D2C8' },
+        { label: 'Mesas de postres', tone: '#E4D8C7' },
+        { label: 'Catering y coffee break', tone: '#E2E6DE' },
+        { label: 'Celebraciones', tone: '#E8DFD1' },
+      ],
+    },
   },
   facebook: {
-    handle: 'lacasadeanto',
-    url: 'https://www.facebook.com/lacasadeanto',
+    workshopsUrl: 'https://www.facebook.com/lacasadeanto',
+    eventsUrl: 'https://www.facebook.com/profile.php?id=61558472816874',
   },
   whatsapp: {
     number: ENV_WHATSAPP || '524777927152',
     defaultMessage:
-      'Hola La Casa de Antonella, me gustaría recibir información sobre sus próximos talleres y experiencias en Cancún.',
+      'Hola La Casa de Antonella / Eventos Antonella, me gustaría recibir información sobre sus talleres, eventos o servicio de catering en Cancún.',
   },
   publicDb: {
     url: import.meta.env.VITE_PUBLIC_DB_URL ?? '',

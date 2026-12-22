@@ -45,9 +45,10 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
             </HeadingTag>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed font-light text-[#6C5E53] dark:text-[#BFB1A4] sm:text-[15px]">
-            Cada taller está diseñado como una pausa cálida y cercana en Cancún. Elige la disciplina
-            que más despierte tu curiosidad y consulta nuestra próxima fecha disponible.
+          <p className="max-w-md text-sm leading-relaxed font-light text-[#6C5E53] sm:text-[15px]">
+            Cada taller en <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong>{' '}
+            está diseñado como una pausa cálida y cercana en Cancún. Elige la disciplina que más
+            despierte tu curiosidad y consulta nuestra próxima fecha disponible.
           </p>
         </div>
 

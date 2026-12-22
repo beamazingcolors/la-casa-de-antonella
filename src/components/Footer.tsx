@@ -13,8 +13,11 @@ export function Footer() {
           <div className="space-y-4 md:col-span-5">
             <BrandEmblem />
             <p className="max-w-sm text-sm leading-relaxed font-light text-[#6C5E53]">
-              {BRAND_CONFIG.slogan}. {BRAND_CONFIG.bioPhilosophy} Un espacio de talleres creativos,
-              florería, pintura y eventos petit en {BRAND_CONFIG.city}.
+              {BRAND_CONFIG.slogan}. Talleres creativos con{' '}
+              <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong> y
+              montaje, mobiliario y catering con{' '}
+              <strong className="font-medium text-[#2E2620]">Eventos Antonella</strong> en{' '}
+              {BRAND_CONFIG.city}.
             </p>
           </div>
 
@@ -30,7 +33,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/talleres" className="transition-colors hover:text-[#B66D50]">
-                  Nuestros talleres
+                  Talleres — La Casa de Antonella
+                </Link>
+              </li>
+              <li>
+                <Link to="/eventos" className="transition-colors hover:text-[#B66D50]">
+                  Eventos y Catering — Eventos Antonella
                 </Link>
               </li>
               <li>
@@ -39,13 +47,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/experiencias-privadas" className="transition-colors hover:text-[#B66D50]">
-                  Experiencias privadas
-                </Link>
-              </li>
-              <li>
                 <Link to="/galeria" className="transition-colors hover:text-[#B66D50]">
-                  Galería
+                  Galería real
                 </Link>
               </li>
               <li>
@@ -63,7 +66,7 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#2E2620]">
-              Contacto directo
+              Contacto y redes
             </p>
             <div className="mt-4 space-y-3 text-sm font-light">
               <a
@@ -83,22 +86,41 @@ export function Footer() {
                 <span>Teléfono {BRAND_CONFIG.phone.display}</span>
               </a>
               <a
-                href={BRAND_CONFIG.instagram.url}
+                href={BRAND_CONFIG.instagram.workshops.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 transition-colors hover:text-[#B66D50]"
               >
                 <InstagramIcon className="h-4 w-4 text-[#B66D50]" />
-                <span>Instagram {BRAND_CONFIG.instagram.handle}</span>
+                <span>Talleres: {BRAND_CONFIG.instagram.workshops.handle}</span>
               </a>
               <a
-                href={BRAND_CONFIG.facebook.url}
+                href={BRAND_CONFIG.instagram.events.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-xs text-[#6C5E53] underline decoration-[#D4C3AE] underline-offset-4 transition-colors hover:text-[#2E2620]"
+                className="flex items-center gap-2.5 transition-colors hover:text-[#B66D50]"
               >
-                Facebook /lacasadeanto
+                <InstagramIcon className="h-4 w-4 text-[#7E8C74]" />
+                <span>Eventos: {BRAND_CONFIG.instagram.events.handle}</span>
               </a>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-[#6C5E53]">
+                <a
+                  href={BRAND_CONFIG.facebook.workshopsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#D4C3AE] underline-offset-4 transition-colors hover:text-[#2E2620]"
+                >
+                  Facebook Talleres
+                </a>
+                <a
+                  href={BRAND_CONFIG.facebook.eventsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#D4C3AE] underline-offset-4 transition-colors hover:text-[#2E2620]"
+                >
+                  Facebook Eventos
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -107,7 +129,7 @@ export function Footer() {
           <p>
             © {year} {BRAND_CONFIG.name}. Todos los derechos reservados.
           </p>
-          <p>{BRAND_CONFIG.city} — Talleres creativos y eventos petit</p>
+          <p>{BRAND_CONFIG.city} — Talleres, eventos y catering</p>
         </div>
       </div>
     </footer>

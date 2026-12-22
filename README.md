@@ -1,39 +1,22 @@
-# La Casa de Antonella — Sitio Web Oficial
+# La Casa de Antonella & Eventos Antonella — Sitio Web Oficial
 
-> **Donde crear se vuelve experiencia**  
+> **Donde crear y celebrar se vuelve experiencia**  
 > Cancún, Quintana Roo, México | Teléfono y WhatsApp: **+52 477 792 7152**  
-> Instagram: [@lacasadeantonellamx](https://www.instagram.com/lacasadeantonellamx/)
+> Talleres (**La Casa de Antonella**): [@lacasadeantonellamx](https://www.instagram.com/lacasadeantonellamx/)  
+> Eventos y Catering (**Eventos Antonella**): [@eventos_antonella25](https://www.instagram.com/eventos_antonella25/)
 
-## Funcionalidades implementadas
+## Arquitectura unificada
 
-- **URLs independientes con meta título y canónica por página (`react-router-dom`):**
-  - `/` (Inicio completo)
-  - `/esencia`
-  - `/talleres` y `/talleres/:slug` (página dedicada para cada taller)
-  - `/proximas-experiencias`
-  - `/experiencias-privadas`
-  - `/galeria`
-  - `/preguntas-frecuentes`
-  - `/contacto`
-  - `/privacidad`
-  - `*` (Página **404 personalizada**)
-- **Experiencia visual y responsive:**
-  - Modo claro cálido y **modo oscuro editorial** con botón en escritorio y móvil
-  - Animación sutil en Hero, apariciones progresivas al hacer scroll, transiciones suaves de ruta y microinteracciones
-  - Botón **Volver arriba** + botón flotante de WhatsApp
-  - Sellos de confianza y seguridad (`TrustBadges.tsx`)
-  - Banner de cookies y analítica condicionada al consentimiento (`CookieBanner.tsx`, `src/services/analytics.ts`)
-- **Seguridad y SEO:**
-  - Ver detalle completo en [SECURITY.md](./SECURITY.md)
-  - `public/sitemap.xml`, `public/robots.txt`, `public/favicon.svg`, `public/_headers`, `netlify.toml`, `vercel.json`
-  - Tope de solicitudes de reserva en formulario (`src/utils/rateLimit.ts`), validación estricta de entradas, escape anti-XSS y estados de error claros (`src/utils/security.ts`)
-  - Esquema SQL con Row-Level Security (RLS), cifrado `pgcrypto`, autenticación forzada y bloqueo de campos inmutables en `security/database-rls-schema.sql`, más handler serverless parametrizado en `security/api-booking-handler.ts`
+- **La Casa de Antonella** (`/talleres`, `/talleres/:slug`, `/proximas-experiencias`): Talleres creativos en Cancún (diseño floral, pintura, ediciones de temporada como Calabaza Floral y sesiones grupales).
+- **Eventos Antonella** (`/eventos` y alias `/experiencias-privadas`): Banquetes completos, mesas de postres y dulces, canapés, charcutería, coffee break, mobiliario, cristalería, diseño floral y arcos orgánicos.
+- **Secciones compartidas**: `/` (Inicio unificado), `/esencia`, `/galeria` (filtrable entre Talleres y Eventos/Catering con fotografías reales de Google Drive), `/preguntas-frecuentes`, `/contacto`, `/privacidad` y página `404` personalizada.
 
 ## Comandos
 
 ```bash
 npm install
-npm run dev      # Desarrollo local
-npm run build    # Verificación TypeScript + build de producción en dist/
-npm run preview  # Vista previa local del build de producción
+npm run dev                     # Desarrollo local
+npm run build                   # TypeScript + build de producción en dist/
+GITHUB_PAGES=true npm run build # Build con base /la-casa-de-antonella/
+npm run preview                 # Vista previa local del build de producción
 ```

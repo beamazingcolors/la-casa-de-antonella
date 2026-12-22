@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS public.reservations (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE RESTRICT,
   workshop_slug text NOT NULL,
-  visit_mode text NOT NULL CHECK (visit_mode IN ('individual', 'amigas-grupo', 'evento-privado')),
+  visit_mode text NOT NULL CHECK (visit_mode IN ('taller-individual', 'taller-grupo', 'evento-catering')),
   client_name text NOT NULL CHECK (char_length(client_name) BETWEEN 2 AND 80),
   -- Teléfono/correo cifrado con clave exclusivamente de servidor (pgp_sym_encrypt)
   encrypted_contact bytea NOT NULL,

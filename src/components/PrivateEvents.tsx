@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { PRIVATE_EVENT_OPTIONS } from '../data/privateEvents';
+import { BRAND_CONFIG } from '../config/brand';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { BotanicalMark } from './BrandEmblem';
+import { BotanicalMark, InstagramIcon } from './BrandEmblem';
 import { assetUrl } from '../utils/assets';
 
 interface PrivateEventsProps {
@@ -9,18 +10,42 @@ interface PrivateEventsProps {
   standalone?: boolean;
 }
 
+const EVENT_SHOWCASE = [
+  {
+    image: assetUrl('images/evento-mesa-capri.jpg'),
+    alt: 'Montaje de mesa Capri con hortensias azules, limones, copas cobalto y aros dorados',
+    label: 'Montaje y cristalería',
+  },
+  {
+    image: assetUrl('images/evento-mesa-postres.jpg'),
+    alt: 'Mesa de postres con pastel temático, cupcakes en bases doradas y letrero neón Happy Birthday',
+    label: 'Mesas de postres y pastel',
+  },
+  {
+    image: assetUrl('images/evento-arco-organico.jpg'),
+    alt: 'Arco orgánico de globos en tonos verde salvia, terracota y mostaza con estación de dulces',
+    label: 'Arcos orgánicos y dulces',
+  },
+  {
+    image: assetUrl('images/evento-mesa-salvia.jpg'),
+    alt: 'Mesa vestida con gasa verde salvia, bajoplatos rústicos y copas verdes grabadas',
+    label: 'Ambientación de mesas',
+  },
+];
+
 export function PrivateEvents({
   onDesignExperienceClick,
   standalone = false,
 }: PrivateEventsProps) {
   const reveal = useScrollReveal();
+  const showcaseReveal = useScrollReveal(0.08);
   const gridReveal = useScrollReveal(0.1);
   const HeadingTag = standalone ? 'h1' : 'h2';
 
   return (
     <section
-      id="eventos-privados"
-      className={`relative overflow-hidden bg-[#5D4D41] text-[#FAF7F2] transition-colors duration-300 dark:bg-[#261F1A] ${
+      id="eventos-antonella"
+      className={`relative overflow-hidden bg-[#5D4D41] text-[#FAF7F2] ${
         standalone ? 'pt-32 pb-24 sm:pt-40 sm:pb-32' : 'py-24 sm:py-32'
       }`}
     >
@@ -35,46 +60,82 @@ export function PrivateEvents({
             <div className="flex items-center gap-3">
               <BotanicalMark className="h-3.5 w-6" color="#E8D2C8" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#E8D2C8]">
-                Experiencias privadas y eventos petit
+                Eventos Antonella — Eventos y Catering
               </span>
             </div>
 
-            <HeadingTag className="mt-4 font-editorial text-4xl leading-[1.08] font-light text-[#FAF7F2] sm:text-5xl lg:text-[3.5rem]">
-              Celebraciones íntimas diseñadas con cada detalle en mente
+            <HeadingTag className="mt-4 font-editorial text-4xl leading-[1.08] font-light text-[#FAF7F2] sm:text-5xl lg:text-[3.4rem]">
+              Montaje, catering y celebraciones a tu medida en Cancún
             </HeadingTag>
 
             <p className="mt-6 text-[15px] leading-[1.85] font-light text-[#FAF7F2]/85 sm:text-base">
-              Si buscas una forma distinta, cálida y memorable de reunir a tus personas favoritas o
-              a tu equipo de trabajo en Cancún, creamos experiencias privadas completamente
-              personalizadas: desde la actividad creativa hasta los detalles de bienvenida en cada
-              lugar de la mesa.
+              Si buscas organizar un evento social o empresarial,{' '}
+              <strong className="font-medium text-white">Eventos Antonella</strong> se encarga de
+              vestir tu mesa y atender a tus invitados con banquetes completos, mesas de postres y
+              dulces, canapés, charcutería, coffee break, mobiliario, cristalería y ambientación.
             </p>
 
-            <div className="mt-9">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onDesignExperienceClick}
                 className="btn-editorial inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#FAF7F2] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
               >
-                Diseña tu propia experiencia
+                Cotiza tu evento o catering
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
+
+              <a
+                href={BRAND_CONFIG.instagram.events.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#E8D2C8] transition-colors hover:text-white"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                <span>{BRAND_CONFIG.instagram.events.handle}</span>
+              </a>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-[2px] bg-[#43372E]">
+            <div className="overflow-hidden rounded-[2px] bg-[#43372E]">
               <img
-                src={assetUrl('images/private-events.jpg')}
-                alt="Mesa editorial preparada para un evento privado creativo con flores naturales y materiales de taller"
+                src={assetUrl('images/evento-mesa-capri.jpg')}
+                alt="Montaje real de mesa con cristalería azul, flores frescas y aros dorados de Eventos Antonella"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[16/10] w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
               />
             </div>
           </div>
         </div>
 
+        {/* Muestras reales de montajes y mesas de postres */}
+        <div
+          ref={showcaseReveal.ref}
+          className={`reveal mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 ${
+            showcaseReveal.isVisible ? 'is-visible' : ''
+          }`}
+        >
+          {EVENT_SHOWCASE.map((shot) => (
+            <div key={shot.label} className="overflow-hidden rounded-[2px] bg-[#4A3D33]">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={shot.image}
+                  alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+              <p className="px-4 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#E8D2C8]">
+                {shot.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Catálogo de servicios reales de Eventos Antonella */}
         <div
           ref={gridReveal.ref}
           className={`reveal mt-16 grid grid-cols-1 gap-x-10 gap-y-10 border-t border-[#FAF7F2]/18 pt-14 sm:grid-cols-2 lg:grid-cols-3 ${
@@ -82,12 +143,20 @@ export function PrivateEvents({
           }`}
         >
           {PRIVATE_EVENT_OPTIONS.map((option, index) => (
-            <div key={option.id} className="space-y-3">
-              <span className="font-editorial text-base italic text-[#E8D2C8]">0{index + 1}</span>
+            <div key={option.id} className="space-y-2.5">
+              <div className="flex items-center gap-3">
+                <span className="font-editorial text-base italic text-[#E8D2C8]">
+                  0{index + 1}
+                </span>
+                <span className="h-3 w-px bg-[#FAF7F2]/25" aria-hidden="true" />
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#E8D2C8]/90">
+                  {option.tag}
+                </span>
+              </div>
               <h3 className="font-editorial text-2xl font-normal text-[#FAF7F2]">
                 {option.title}
               </h3>
-              <p className="text-sm leading-relaxed font-light text-[#FAF7F2]/78">
+              <p className="text-sm leading-relaxed font-light text-[#FAF7F2]/80">
                 {option.description}
               </p>
             </div>

@@ -11,39 +11,39 @@ interface EssenceProps {
 const PILLARS = [
   {
     numeral: 'I',
-    title: 'Pausa con intención',
-    text: 'Un respiro de la rutina para bajar el ritmo, trabajar con tus manos y disfrutar el presente sin prisas.',
+    title: 'La Casa de Antonella',
+    text: 'Nuestro lado dedicado a talleres creativos de diseño floral, pintura y ediciones de temporada para desconectarte y crear con tus manos.',
   },
   {
     numeral: 'II',
-    title: 'Sin necesidad de ser artista',
-    text: 'No necesitas experiencia previa ni técnica perfecta: solo curiosidad, ganas de explorar y permitirte crear.',
+    title: 'Eventos Antonella',
+    text: 'Nuestro lado dedicado a celebraciones, banquetes completos, mesas de postres, coffee break, mobiliario, cristalería y ambientación.',
   },
   {
     numeral: 'III',
-    title: 'Convivencia y recuerdos',
-    text: 'Mesas íntimas donde el arte reúne personas, despierta conversaciones honestas y deja memorias que se quedan.',
+    title: 'Un mismo equipo en Cancún',
+    text: 'Misma calidez, estética y cuidado en cada detalle, ya sea que vengas a un taller o pongas tu evento y catering en nuestras manos.',
   },
 ];
 
 const ATMOSPHERE_VIGNETTES = [
   {
-    image: assetUrl('images/workshop-painting.jpg'),
-    alt: 'Mesa de taller con pinceles y paleta lista para pintar',
-    title: 'Proceso guiado',
-    caption: 'Acompañamiento paso a paso para que disfrutes cada trazo sin presión.',
+    image: assetUrl('images/taller-calabaza-hoja.jpg'),
+    alt: 'Mesa real del Taller Calabaza Floral con guía impresa de La Casa de Antonella',
+    title: 'Talleres con La Casa de Antonella',
+    caption: 'Materiales preparados, guía paso a paso y mesas cálidas para disfrutar sin prisa.',
   },
   {
-    image: assetUrl('images/gallery-community.jpg'),
-    alt: 'Detalles florales artesanales preparados para el taller',
-    title: 'Detalles cuidados',
-    caption: 'Flores frescas, texturas naturales y una mesa preparada con calidez.',
+    image: assetUrl('images/evento-mesa-salvia.jpg'),
+    alt: 'Montaje real de mesa con gasa verde salvia, copas y cubertería dorada de Eventos Antonella',
+    title: 'Montaje con Eventos Antonella',
+    caption: 'Mobiliario, cristalería, mantelería y diseño floral curado para cada ocasión.',
   },
   {
-    image: assetUrl('images/gallery-materials.jpg'),
-    alt: 'Ramas naturales, hilo y materiales creativos sobre madera',
-    title: 'Recuerdos que se quedan',
-    caption: 'Te llevas una pieza hecha por ti y la memoria de una tarde distinta.',
+    image: assetUrl('images/evento-mesa-postres.jpg'),
+    alt: 'Mesa de postres, cupcakes y pastel temático de Eventos Antonella',
+    title: 'Catering y mesas de postres',
+    caption: 'Desde coffee break y charcutería hasta estaciones de postres y banquetes completos.',
   },
 ];
 
@@ -61,7 +61,6 @@ export function Essence({ standalone = false }: EssenceProps) {
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 xs:px-5 sm:px-8 lg:px-10">
-        {/* Bloque superior equilibrado: narrativa primero + composición fotográfica contenida */}
         <div
           ref={headerReveal.ref}
           className={`reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 ${
@@ -72,55 +71,54 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="flex items-center gap-3">
               <BotanicalMark className="h-3.5 w-6" color="#B66D50" />
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74]">
-                Nuestra esencia
+                Un mismo corazón creativo
               </span>
             </div>
 
-            <HeadingTag className="mt-4 font-editorial text-4xl leading-[1.06] font-light text-[#2E2620] sm:text-5xl lg:text-[3.4rem]">
-              Mucho más que un taller
+            <HeadingTag className="mt-4 font-editorial text-4xl leading-[1.06] font-light text-[#2E2620] sm:text-5xl lg:text-[3.35rem]">
+              La Casa de Antonella y Eventos Antonella son uno mismo
             </HeadingTag>
 
             <div className="mt-6 space-y-4 text-[15px] leading-[1.85] font-light text-[#5D4D41] sm:text-base">
               <p>
-                En <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong>{' '}
-                creemos que la creatividad no pertenece únicamente a quienes se llaman artistas.
-                Pertenece a cualquier persona que se regala un momento para experimentar, observar
-                los detalles y dejarse sorprender por lo que sus propias manos pueden lograr.
+                Nacimos en Cancún con el propósito de convertir los encuentros cotidianos en
+                recuerdos memorables. Cuando buscas aprender, relajarte y crear con tus manos en un
+                taller, te recibe{' '}
+                <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong>.
               </p>
               <p>
-                Creamos un refugio cálido y cercano en Cancún donde pintar un lienzo, armar un ramo
-                de flores o dar vida a una pieza decorativa se transforma en una experiencia
-                memorable: un espacio para aprender sin presiones, compartir la mesa y llevarte a
-                casa algo hecho con intención.
+                Cuando deseas celebrar una fecha especial, vestir una mesa o confiar el banquete,
+                coffee break o mesa de postres de tu evento, te acompaña{' '}
+                <strong className="font-medium text-[#2E2620]">Eventos Antonella</strong>. Dos
+                nombres para abrazar cada forma de crear y festejar contigo.
               </p>
             </div>
 
             <blockquote className="mt-7 border-l-2 border-[#C49589] bg-[#F2EBE0]/70 px-5 py-4 font-editorial text-xl leading-snug italic text-[#2E2620] sm:text-2xl">
               “Los talleres no son para los que saben. Son para quienes tienen curiosidad de
-              aprender.”
+              aprender y celebrar con intención.”
             </blockquote>
           </div>
 
-          {/* Fotografía horizontal contenida (evita imágenes verticalmente enormes al hacer scroll) */}
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-[420px] space-y-3 lg:ml-auto lg:mr-0">
               <div className="overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <img
-                  src={assetUrl('images/workshop-floral.jpg')}
-                  alt="Mesa de taller floral con tulipanes frescos, follaje y tijeras botánicas"
+                  src={assetUrl('images/taller-anfitrionas.jpg')}
+                  alt="Anfitrionas de La Casa de Antonella y Eventos Antonella en taller real en Cancún"
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </div>
               <p className="text-right text-[11px] font-light tracking-[0.06em] text-[#6C5E53]">
-                Arte, comunidad y momentos con intención en Cancún
+                El equipo detrás de La Casa de Antonella y Eventos Antonella
               </p>
             </div>
           </div>
         </div>
 
-        {/* Pilares en tarjetas editoriales escaneables */}
+        {/* Pilares unificados */}
         <div
           ref={pillarsReveal.ref}
           className={`reveal mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3 ${
@@ -145,7 +143,6 @@ export function Essence({ standalone = false }: EssenceProps) {
           ))}
         </div>
 
-        {/* Tira visual compacta "Así se vive una sesión" para mantener el interés al hacer scroll */}
         {standalone && (
           <div
             ref={vignettesReveal.ref}
@@ -156,17 +153,17 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74]">
-                  La experiencia
+                  Nuestra propuesta integral
                 </span>
                 <h2 className="mt-2 font-editorial text-3xl font-light text-[#2E2620] sm:text-4xl">
-                  Así se vive una sesión en nuestra mesa
+                  Talleres creativos, montaje y catering en un solo lugar
                 </h2>
               </div>
               <Link
-                to="/talleres"
+                to="/galeria"
                 className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#5D4D41] transition-colors hover:text-[#B66D50]"
               >
-                Ver talleres disponibles
+                Ver galería real
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -198,14 +195,14 @@ export function Essence({ standalone = false }: EssenceProps) {
                 to="/talleres"
                 className="btn-editorial inline-flex items-center gap-2.5 rounded-full bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
-                Descubrir talleres
+                Explorar Talleres
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
-                to="/contacto"
+                to="/eventos"
                 className="btn-editorial inline-flex items-center gap-2 rounded-full border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
-                Reservar mi experiencia
+                Explorar Eventos y Catering
               </Link>
             </div>
           </div>

@@ -10,9 +10,9 @@ import type { VisitMode } from '../types/experience';
 
 export function EssencePage() {
   usePageMeta({
-    title: 'Nuestra esencia',
+    title: 'Nuestra esencia | La Casa de Antonella & Eventos Antonella',
     description:
-      'Conoce la historia y filosofía de La Casa de Antonella en Cancún: mucho más que un taller, un refugio creativo para aprender sin presiones.',
+      'Conoce cómo La Casa de Antonella (talleres creativos) y Eventos Antonella (eventos, mobiliario y catering) forman un mismo equipo en Cancún.',
     path: '/esencia',
   });
   return (
@@ -28,14 +28,14 @@ export function WorkshopsPage({
   onReserveClick: (experience?: string, visitMode?: VisitMode) => void;
 }) {
   usePageMeta({
-    title: 'Nuestros talleres en Cancún',
+    title: 'Talleres creativos en Cancún | La Casa de Antonella',
     description:
-      'Explora nuestros talleres de pintura, diseño floral, florería, decoración artesanal y ediciones especiales en Cancún.',
+      'Explora los talleres de diseño floral, pintura, decoración y ediciones de temporada como Calabaza Floral en La Casa de Antonella Cancún.',
     path: '/talleres',
   });
   return (
     <div className="page-transition">
-      <Workshops standalone onReserveClick={(exp) => onReserveClick(exp, 'individual')} />
+      <Workshops standalone onReserveClick={(exp) => onReserveClick(exp, 'taller-individual')} />
     </div>
   );
 }
@@ -46,16 +46,16 @@ export function UpcomingPage({
   onReserveClick: (experience?: string, visitMode?: VisitMode) => void;
 }) {
   usePageMeta({
-    title: 'Próximas experiencias y agenda',
+    title: 'Próximas experiencias | La Casa de Antonella',
     description:
-      'Consulta los próximos talleres creativos, eventos especiales y ediciones de temporada en La Casa de Antonella Cancún.',
+      'Consulta los próximos talleres creativos, ediciones de temporada y fechas abiertas en La Casa de Antonella Cancún.',
     path: '/proximas-experiencias',
   });
   return (
     <div className="page-transition">
       <UpcomingExperiences
         standalone
-        onReserveClick={(exp) => onReserveClick(exp, 'individual')}
+        onReserveClick={(exp) => onReserveClick(exp, 'taller-individual')}
       />
     </div>
   );
@@ -67,17 +67,17 @@ export function PrivateEventsPage({
   onReserveClick: (experience?: string, visitMode?: VisitMode) => void;
 }) {
   usePageMeta({
-    title: 'Experiencias privadas y eventos petit',
+    title: 'Eventos y Catering en Cancún | Eventos Antonella',
     description:
-      'Organiza cumpleaños, reuniones entre amigas, celebraciones especiales o integraciones empresariales creativas en Cancún.',
-    path: '/experiencias-privadas',
+      'Banquetes completos, mesas de postres y dulces, canapés, charcutería, coffee break, mobiliario, cristalería y ambientación con Eventos Antonella en Cancún.',
+    path: '/eventos',
   });
   return (
     <div className="page-transition">
       <PrivateEvents
         standalone
         onDesignExperienceClick={() =>
-          onReserveClick('Experiencia privada / Evento petit personalizado', 'evento-privado')
+          onReserveClick('Evento completo, mobiliario y catering', 'evento-catering')
         }
       />
     </div>
@@ -86,9 +86,9 @@ export function PrivateEventsPage({
 
 export function GalleryPage() {
   usePageMeta({
-    title: 'Galería editorial',
+    title: 'Galería real | La Casa de Antonella & Eventos Antonella',
     description:
-      'Recorre nuestra galería visual de flores, mesas creativas, pintura, decoración y momentos compartidos en La Casa de Antonella.',
+      'Fotografías reales de los talleres de La Casa de Antonella y de los montajes, mesas de postres y eventos de Eventos Antonella en Cancún.',
     path: '/galeria',
   });
   return (
@@ -104,16 +104,16 @@ export function FaqPage({
   onReserveClick: (experience?: string, visitMode?: VisitMode) => void;
 }) {
   usePageMeta({
-    title: 'Preguntas frecuentes',
+    title: 'Preguntas frecuentes | La Casa de Antonella & Eventos Antonella',
     description:
-      'Resuelve tus dudas sobre experiencia previa, reservaciones, asistencia con amigas y eventos privados en La Casa de Antonella Cancún.',
+      'Resuelve dudas sobre talleres en La Casa de Antonella y servicios de montaje, mobiliario y catering de Eventos Antonella en Cancún.',
     path: '/preguntas-frecuentes',
   });
   return (
     <div className="page-transition">
       <Faq
         standalone
-        onAskClick={() => onReserveClick('Próximos talleres disponibles', 'individual')}
+        onAskClick={() => onReserveClick('Próximos talleres disponibles', 'taller-individual')}
       />
     </div>
   );
@@ -127,9 +127,9 @@ export function ContactPage({
   selectedVisitMode: VisitMode;
 }) {
   usePageMeta({
-    title: 'Contacto y reservaciones',
+    title: 'Contacto y cotizaciones | La Casa de Antonella & Eventos Antonella',
     description:
-      'Reserva tu taller o experiencia privada en La Casa de Antonella Cancún vía WhatsApp (+52 477 792 7152) o Instagram.',
+      'Reserva tu taller con La Casa de Antonella o cotiza tu evento y catering con Eventos Antonella en Cancún vía WhatsApp (+52 477 792 7152).',
     path: '/contacto',
   });
   return (

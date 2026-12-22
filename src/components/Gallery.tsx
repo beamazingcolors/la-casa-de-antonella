@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { BRAND_CONFIG } from '../config/brand';
-import type { GalleryItem } from '../types/experience';
+import type { BrandLine, GalleryItem } from '../types/experience';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { InstagramIcon } from './BrandEmblem';
 
@@ -11,17 +11,19 @@ interface GalleryProps {
 }
 
 export function Gallery({ standalone = false }: GalleryProps) {
+  const [filter, setFilter] = useState<'todo' | BrandLine>('todo');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
   const headerReveal = useScrollReveal();
   const gridReveal = useScrollReveal(0.08);
   const HeadingTag = standalone ? 'h1' : 'h2';
 
+  const items =
+    filter === 'todo' ? GALLERY_ITEMS : GALLERY_ITEMS.filter((item) => item.brand === filter);
+
   return (
     <section
       id="galeria"
-      className={`bg-[#FAF7F2] transition-colors duration-300 dark:bg-[#1A1512] ${
-        standalone ? 'pt-32 pb-24 sm:pt-40 sm:pb-32' : 'py-24 sm:py-32'
-      }`}
+      className={`bg-[#FAF7F2] ${standalone ? 'pt-32 pb-24 sm:pt-40 sm:pb-32' : 'py-24 sm:py-32'}`}
     >
       <div className="mx-auto max-w-7xl px-4 xs:px-5 sm:px-8 lg:px-10">
         <div
@@ -31,118 +33,148 @@ export function Gallery({ standalone = false }: GalleryProps) {
           }`}
         >
           <div className="max-w-2xl">
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74] dark:text-[#A4B598]">
-              Galería editorial
+            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74]">
+              Galería real
             </span>
-            <HeadingTag className="mt-3 font-editorial text-4xl leading-[1.08] font-light text-[#2E2620] dark:text-[#F4EDE4] sm:text-5xl lg:text-[3.4rem]">
-              Instantes, texturas y la calma de crear juntas
+            <HeadingTag className="mt-3 font-editorial text-4xl leading-[1.08] font-light text-[#2E2620] sm:text-5xl lg:text-[3.4rem]">
+              Momentos reales de nuestros talleres, montajes y celebraciones
             </HeadingTag>
           </div>
 
-          <p className="max-w-md text-sm leading-relaxed font-light text-[#6C5E53] dark:text-[#BFB1A4]">
-            Un vistazo a la atmósfera cálida, los materiales y las piezas hechas a mano que
-            inspiran cada encuentro en La Casa de Antonella.
+          <p className="max-w-md text-sm leading-relaxed font-light text-[#6C5E53]">
+            Fotografías auténticas de nuestras sesiones en{' '}
+            <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong> y de los
+            eventos y mesas montadas por{' '}
+            <strong className="font-medium text-[#2E2620]">Eventos Antonella</strong> en Cancún.
           </p>
         </div>
 
-        {/* Composición asimétrica tipo revista */}
+        {/* Filtro por marca: Todo / Talleres / Eventos y Catering */}
+        <div className="mt-10 flex flex-wrap gap-2.5 border-b border-[#E4D8C7] pb-6">
+          <button
+            type="button"
+            onClick={() => setFilter('todo')}
+            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+              filter === 'todo'
+                ? 'bg-[#5D4D41] text-[#FAF7F2]'
+                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+            }`}
+          >
+            Todo
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('talleres')}
+            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+              filter === 'talleres'
+                ? 'bg-[#5D4D41] text-[#FAF7F2]'
+                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+            }`}
+          >
+            Talleres — La Casa de Antonella
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilter('eventos')}
+            className={`btn-editorial cursor-pointer rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] ${
+              filter === 'eventos'
+                ? 'bg-[#5D4D41] text-[#FAF7F2]'
+                : 'border border-[#D4C3AE] text-[#5D4D41] hover:border-[#5D4D41]'
+            }`}
+          >
+            Eventos y Catering — Eventos Antonella
+          </button>
+        </div>
+
+        {/* Mosaico editorial equilibrado */}
         <div
           ref={gridReveal.ref}
-          className={`reveal mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12 ${
+          className={`reveal mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 ${
             gridReveal.isVisible ? 'is-visible' : ''
           }`}
         >
-          {GALLERY_ITEMS.map((item, idx) => {
-            const spanClasses =
-              idx === 0
-                ? 'lg:col-span-5'
-                : idx === 1
-                  ? 'lg:col-span-7'
-                  : idx === 2
-                    ? 'lg:col-span-4'
-                    : idx === 3
-                      ? 'lg:col-span-4'
-                      : idx === 4
-                        ? 'lg:col-span-4'
-                        : 'sm:col-span-2 lg:col-span-12';
-
-            const aspectClasses =
-              idx === 0
-                ? 'aspect-[4/5] lg:aspect-auto lg:h-[460px]'
-                : idx === 1
-                  ? 'aspect-[16/10] lg:aspect-auto lg:h-[460px]'
-                  : idx === 5
-                    ? 'aspect-[16/9] lg:aspect-[21/8]'
-                    : 'aspect-[4/5]';
-
-            return (
-              <figure
-                key={item.id}
-                onClick={() => setSelectedItem(item)}
-                className={`group relative cursor-pointer overflow-hidden bg-[#E4D8C7] dark:bg-[#2B231E] ${spanClasses}`}
-              >
-                <div className={`w-full overflow-hidden ${aspectClasses}`}>
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="editorial-image-zoom h-full w-full object-cover"
-                  />
+          {items.map((item) => (
+            <figure
+              key={item.id}
+              onClick={() => setSelectedItem(item)}
+              className="group relative cursor-pointer overflow-hidden bg-[#F2EBE0]"
+            >
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#E4D8C7]">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="editorial-image-zoom h-full w-full object-cover"
+                />
+              </div>
+              <figcaption className="p-5">
+                <div className="flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7E8C74]">
+                  <span>{item.brandLabel}</span>
+                  <span className="h-2.5 w-px bg-[#D4C3AE]" aria-hidden="true" />
+                  <span className="text-[#B66D50]">{item.category}</span>
                 </div>
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#2E2620]/78 via-[#2E2620]/25 to-transparent p-5 opacity-95 transition-opacity duration-400 sm:opacity-0 sm:group-hover:opacity-100">
-                  <div>
-                    <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#E8D2C8]">
-                      {item.category}
-                    </span>
-                    <p className="mt-1 font-editorial text-lg text-[#FAF7F2]">{item.caption}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            );
-          })}
+                <p className="mt-2 font-editorial text-xl leading-snug text-[#2E2620]">
+                  {item.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
-        {/* Puente hacia Instagram real (sin dots decorativos) */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-8 border-y border-[#E4D8C7] py-10 dark:border-[#362D27] lg:flex-row lg:items-center">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#B66D50] dark:text-[#D99579]">
-              <InstagramIcon className="h-4 w-4" />
-              <span>{BRAND_CONFIG.instagram.handle}</span>
+        {/* Puente doble hacia ambos perfiles de Instagram */}
+        <div className="mt-14 grid grid-cols-1 gap-6 border-y border-[#E4D8C7] py-10 md:grid-cols-2">
+          <div className="flex flex-col justify-between gap-4 border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#B66D50]">
+                <InstagramIcon className="h-4 w-4" />
+                <span>Talleres creativos</span>
+              </div>
+              <h3 className="mt-2 font-editorial text-2xl font-light text-[#2E2620]">
+                {BRAND_CONFIG.instagram.workshops.brand} ({BRAND_CONFIG.instagram.workshops.handle})
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed font-light text-[#6C5E53]">
+                Calendario de talleres, flores, pintura, cursos y momentos con intención en Cancún.
+              </p>
             </div>
-            <h3 className="font-editorial text-3xl font-light text-[#2E2620] dark:text-[#F4EDE4]">
-              Descubre nuestros talleres reales del mes en Instagram
-            </h3>
-            <p className="max-w-xl text-sm font-light text-[#6C5E53] dark:text-[#BFB1A4]">
-              Ahí compartimos nuestras fotografías reales de cada sesión, historias destacadas y
-              próximos lanzamientos en Cancún.
-            </p>
+            <div>
+              <a
+                href={BRAND_CONFIG.instagram.workshops.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+              >
+                Seguir Talleres
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-col items-start gap-4 sm:items-end">
-            <div className="flex flex-wrap gap-2">
-              {BRAND_CONFIG.instagram.highlights.map((highlight) => (
-                <a
-                  key={highlight.label}
-                  href={BRAND_CONFIG.instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center rounded-full border border-[#E4D8C7] bg-[#F2EBE0]/60 px-3.5 py-1.5 text-xs text-[#5D4D41] transition-colors hover:border-[#C49589] hover:bg-[#FAF7F2] dark:border-[#3D332C] dark:bg-[#26201C] dark:text-[#D9CCC0] dark:hover:border-[#E8D2C8]"
-                >
-                  {highlight.label}
-                </a>
-              ))}
+          <div className="flex flex-col justify-between gap-4 border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#7E8C74]">
+                <InstagramIcon className="h-4 w-4" />
+                <span>Eventos y Catering</span>
+              </div>
+              <h3 className="mt-2 font-editorial text-2xl font-light text-[#2E2620]">
+                {BRAND_CONFIG.instagram.events.brand} ({BRAND_CONFIG.instagram.events.handle})
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed font-light text-[#6C5E53]">
+                Montajes de mesas, arcos de globos, mesas de postres, mobiliario y catering en
+                Cancún.
+              </p>
             </div>
-
-            <a
-              href={BRAND_CONFIG.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] dark:bg-[#E8D2C8] dark:text-[#1A1512]"
-            >
-              Seguir en Instagram
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div>
+              <a
+                href={BRAND_CONFIG.instagram.events.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+              >
+                Seguir Eventos
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -166,7 +198,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
           </button>
 
           <div
-            className="max-h-[88vh] max-w-4xl overflow-hidden bg-[#FAF7F2] dark:bg-[#1E1916]"
+            className="max-h-[88vh] max-w-4xl overflow-hidden bg-[#FAF7F2]"
             onClick={(e) => e.stopPropagation()}
           >
             <img
@@ -176,12 +208,10 @@ export function Gallery({ standalone = false }: GalleryProps) {
             />
             <div className="flex items-center justify-between gap-4 px-6 py-4">
               <div>
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#7E8C74] dark:text-[#A4B598]">
-                  {selectedItem.category}
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#7E8C74]">
+                  {selectedItem.brandLabel} — {selectedItem.category}
                 </span>
-                <p className="font-editorial text-xl text-[#2E2620] dark:text-[#F4EDE4]">
-                  {selectedItem.caption}
-                </p>
+                <p className="font-editorial text-xl text-[#2E2620]">{selectedItem.caption}</p>
               </div>
             </div>
           </div>

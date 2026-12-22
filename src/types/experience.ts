@@ -1,11 +1,10 @@
 /**
- * Tipos de dominio preparados para el crecimiento futuro de La Casa de Antonella:
- * - Calendario de talleres con fechas reales
- * - Sistema de reservaciones y cupos
- * - Pagos en línea (Stripe / Mercado Pago)
- * - Panel de administración (CMS) y CRM de clientes
- * - Automatización de mensajes comerciales (WhatsApp Business API)
+ * Tipos de dominio unificados para:
+ * - La Casa de Antonella (Talleres creativos y experiencias)
+ * - Eventos Antonella (Eventos sociales/empresariales, mobiliario y catering)
  */
+
+export type BrandLine = 'talleres' | 'eventos';
 
 export type WorkshopCategoryId =
   | 'pintura'
@@ -32,7 +31,6 @@ export interface Workshop {
   idealFor: string;
   image: string;
   imageAlt: string;
-  /** Campos opcionales preparados para cuando el negocio publique tarifas o duraciones oficiales */
   durationLabel?: string;
   priceLabel?: string;
   featured?: boolean;
@@ -54,18 +52,13 @@ export interface UpcomingExperience {
   id: string;
   type: UpcomingType;
   typeLabel: string;
-  title: string;
   categoryLabel: string;
+  title: string;
   summary: string;
   status: AvailabilityStatus;
   statusLabel: string;
   image: string;
   imageAlt: string;
-  /**
-   * Campos opcionales listos para conectarse a un calendario/CMS real.
-   * Mientras el negocio no confirme fechas, horarios, duraciones ni precios,
-   * se dejan indefinidos y la interfaz muestra únicamente información veraz.
-   */
   dateLabel?: string;
   timeLabel?: string;
   durationLabel?: string;
@@ -75,12 +68,15 @@ export interface UpcomingExperience {
 
 export interface PrivateEventOption {
   id: string;
+  tag: string;
   title: string;
   description: string;
 }
 
 export interface GalleryItem {
   id: string;
+  brand: BrandLine;
+  brandLabel: string;
   image: string;
   alt: string;
   caption: string;
@@ -92,11 +88,13 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
-  /** Indicador interno para facilitar la revisión editorial con el equipo de La Casa de Antonella */
   editableByBusiness: boolean;
 }
 
-export type VisitMode = 'individual' | 'amigas-grupo' | 'evento-privado';
+export type VisitMode =
+  | 'taller-individual'
+  | 'taller-grupo'
+  | 'evento-catering';
 
 export interface ReservationInquiry {
   name: string;
@@ -104,13 +102,4 @@ export interface ReservationInquiry {
   experienceInterest: string;
   visitMode: VisitMode;
   notes: string;
-}
-
-/**
- * Contrato de servicio reservado para integración futura con backend / CRM / Pasarela de pago.
- * Actualmente no se simula persistencia; las solicitudes salen de forma directa y real por WhatsApp o Instagram.
- */
-export interface FutureBookingProvider {
-  providerName: 'whatsapp-direct' | 'cms-api' | 'stripe-checkout';
-  isConnected: boolean;
 }

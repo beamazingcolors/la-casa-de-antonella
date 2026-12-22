@@ -31,7 +31,9 @@ function upsertCanonical(href: string) {
 
 export function usePageMeta({ title, description, path, noIndex = false }: PageMetaOptions) {
   useEffect(() => {
-    const fullTitle = `${title} | ${BRAND_CONFIG.name}`;
+    const fullTitle = title.includes('Antonella')
+      ? title
+      : `${title} | ${BRAND_CONFIG.workshopsBrand}`;
     const canonicalUrl = `${BRAND_CONFIG.siteUrl}${path === '/' ? '/' : path}`;
 
     document.title = fullTitle;

@@ -7,31 +7,26 @@ import { BRAND_CONFIG, buildWhatsAppUrl } from '../config/brand';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { assetUrl } from '../utils/assets';
-import type { VisitMode } from '../types/experience';
 
-interface HomePageProps {
-  onReserveClick: (experience?: string, visitMode?: VisitMode) => void;
-}
-
-export function HomePage({ onReserveClick }: HomePageProps) {
+export function HomePage() {
   usePageMeta({
-    title: 'Talleres creativos y experiencias en Cancún',
+    title: 'La Casa de Antonella & Eventos Antonella | Talleres, Eventos y Catering en Cancún',
     description:
-      'La Casa de Antonella en Cancún: talleres de pintura, diseño floral, florería, decoración y eventos privados petit. Donde crear se vuelve experiencia.',
+      'Un mismo espacio en Cancún: talleres creativos con La Casa de Antonella y montaje de eventos, mobiliario y catering con Eventos Antonella.',
     path: '/',
   });
 
   const essenceReveal = useScrollReveal(0.12);
   const workshopsReveal = useScrollReveal(0.1);
-  const privateReveal = useScrollReveal(0.12);
+  const eventsReveal = useScrollReveal(0.12);
   const ctaReveal = useScrollReveal(0.12);
 
   return (
     <div className="page-transition">
       {/* 1. Hero visual protagonista */}
-      <Hero onReserveClick={(exp) => onReserveClick(exp, 'individual')} />
+      <Hero />
 
-      {/* 2. Pausa editorial: Nuestra esencia (composición equilibrada texto + díptico curado) */}
+      {/* 2. Nuestra esencia: La Casa de Antonella y Eventos Antonella son lo mismo */}
       <section id="esencia" className="bg-[#FAF7F2] py-20 sm:py-24">
         <div
           ref={essenceReveal.ref}
@@ -39,24 +34,25 @@ export function HomePage({ onReserveClick }: HomePageProps) {
             essenceReveal.isVisible ? 'is-visible' : ''
           }`}
         >
-          {/* Narrativa a la izquierda (visible primero en móvil) */}
           <div className="lg:col-span-6">
             <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74]">
               Nuestra esencia
             </span>
             <h2 className="mt-3 font-editorial text-4xl leading-[1.08] font-light text-[#2E2620] sm:text-5xl">
-              Mucho más que un taller
+              Dos experiencias bajo un mismo corazón
             </h2>
 
             <p className="mt-5 max-w-lg text-[15px] leading-[1.85] font-light text-[#5D4D41]">
-              Un refugio cálido en Cancún para desconectarte de la rutina, crear con tus manos y
-              compartir momentos con intención. No necesitas ser artista: solo curiosidad para
-              disfrutar el proceso.
+              En Cancún somos un mismo equipo: si vienes a crear con tus manos y desconectarte de
+              la rutina, eres parte de{' '}
+              <strong className="font-medium text-[#2E2620]">La Casa de Antonella</strong>; si
+              buscas montaje, mobiliario, mesas de postres o catering para celebrar, te acompaña{' '}
+              <strong className="font-medium text-[#2E2620]">Eventos Antonella</strong>.
             </p>
 
             <blockquote className="mt-7 max-w-lg border-l-2 border-[#C49589] pl-5 font-editorial text-xl leading-snug italic text-[#2E2620] sm:text-2xl">
-              “Los talleres no son para los que saben. Son para quienes tienen curiosidad de
-              aprender.”
+              “Creamos momentos con intención, ya sea alrededor de un taller o en la mesa de tu
+              celebración.”
             </blockquote>
 
             <div className="mt-8">
@@ -70,38 +66,41 @@ export function HomePage({ onReserveClick }: HomePageProps) {
             </div>
           </div>
 
-          {/* Composición fotográfica editorial en díptico armónico */}
+          {/* Díptico fotográfico real de ambas divisiones */}
           <div className="lg:col-span-6">
             <div className="grid grid-cols-12 items-end gap-4">
               <div className="col-span-7 overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <img
-                  src={assetUrl('images/gallery-community.jpg')}
-                  alt="Detalles florales artesanales con rosas blancas y listón terracota"
+                  src={assetUrl('images/taller-calabaza-hoja.jpg')}
+                  alt="Taller Calabaza Floral real de La Casa de Antonella"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3.6] w-full object-cover"
+                  className="aspect-[4/3.5] w-full object-cover"
                 />
+                <p className="pt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7E8C74]">
+                  La Casa de Antonella — Talleres
+                </p>
               </div>
-              <div className="col-span-5 space-y-4">
+              <div className="col-span-5 space-y-3">
                 <div className="overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2 shadow-[0_12px_28px_rgba(46,38,32,0.05)]">
                   <img
-                    src={assetUrl('images/gallery-arrangement.jpg')}
-                    alt="Arreglo botánico minimalista en tonos neutros y madera natural"
+                    src={assetUrl('images/evento-mesa-salvia.jpg')}
+                    alt="Montaje real de mesa salvia y cristalería de Eventos Antonella"
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/4.4] w-full object-cover"
+                    className="aspect-[4/4.2] w-full object-cover"
                   />
+                  <p className="pt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#B66D50]">
+                    Eventos Antonella
+                  </p>
                 </div>
-                <p className="border-t border-[#E4D8C7] pt-3 text-[11px] leading-relaxed font-light text-[#6C5E53]">
-                  Mesas íntimas, materiales cuidados y tiempo sin prisa para disfrutar cada trazo.
-                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Selección visual de talleres (tarjetas delicadas y bien proporcionadas) */}
+      {/* 3. La Casa de Antonella: Talleres creativos */}
       <section className="bg-[#F2EBE0] py-20 sm:py-24">
         <div
           ref={workshopsReveal.ref}
@@ -112,10 +111,10 @@ export function HomePage({ onReserveClick }: HomePageProps) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#7E8C74]">
-                Experiencias
+                La Casa de Antonella
               </span>
               <h2 className="mt-2.5 font-editorial text-4xl leading-[1.08] font-light text-[#2E2620] sm:text-[2.75rem]">
-                Nuestros talleres
+                Talleres creativos y experiencias
               </h2>
             </div>
 
@@ -158,51 +157,62 @@ export function HomePage({ onReserveClick }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Invitación editorial a Experiencias Privadas (imagen contenida y elegante) */}
+      {/* 4. Eventos Antonella: Eventos, mobiliario y catering */}
       <section className="bg-[#5D4D41] py-20 text-[#FAF7F2] sm:py-24">
         <div
-          ref={privateReveal.ref}
+          ref={eventsReveal.ref}
           className={`reveal mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 xs:px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10 ${
-            privateReveal.isVisible ? 'is-visible' : ''
+            eventsReveal.isVisible ? 'is-visible' : ''
           }`}
         >
           <div className="lg:col-span-7">
             <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#E8D2C8]">
-              Eventos Petit
+              Eventos Antonella
             </span>
             <h2 className="mt-3 font-editorial text-4xl leading-[1.08] font-light text-[#FAF7F2] sm:text-[2.85rem]">
-              Experiencias privadas diseñadas para celebrar con calma
+              Eventos, montaje y catering diseñados para celebrar con calma
             </h2>
-            <p className="mt-4 max-w-lg text-[15px] leading-[1.85] font-light text-[#FAF7F2]/82">
-              Cumpleaños, reuniones entre amigas, celebraciones especiales o integraciones de
-              equipo pensadas a la medida en Cancún.
+            <p className="mt-4 max-w-lg text-[15px] leading-[1.85] font-light text-[#FAF7F2]/84">
+              Banquetes completos, mesas de postres y dulces, canapés, charcutería y coffee break,
+              acompañados de mobiliario, cristalería, diseño floral y arcos orgánicos en Cancún.
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
-                to="/experiencias-privadas"
+                to="/eventos"
                 className="btn-editorial inline-flex items-center gap-2.5 rounded-full bg-[#FAF7F2] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
               >
-                Diseña tu propia experiencia
+                Explorar Eventos y Catering
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="mx-auto max-w-[420px] overflow-hidden rounded-[2px] bg-[#43372E] lg:ml-auto lg:mr-0">
-              <img
-                src={assetUrl('images/private-events.jpg')}
-                alt="Mesa editorial preparada para un evento privado creativo"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover"
-              />
+            <div className="mx-auto grid max-w-[430px] grid-cols-2 gap-3 lg:ml-auto lg:mr-0">
+              <div className="overflow-hidden rounded-[2px] bg-[#43372E]">
+                <img
+                  src={assetUrl('images/evento-mesa-capri.jpg')}
+                  alt="Mesa vestida con copas cobalto, hortensias y aros dorados de Eventos Antonella"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/4.2] w-full object-cover"
+                />
+              </div>
+              <div className="overflow-hidden rounded-[2px] bg-[#43372E]">
+                <img
+                  src={assetUrl('images/evento-mesa-postres.jpg')}
+                  alt="Mesa de postres, pastel y letrero neón Happy Birthday de Eventos Antonella"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/4.2] w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Cierre sereno de conversión */}
+      {/* 5. Cierre sereno de conversión unificado */}
       <section className="bg-[#FAF7F2] py-20 sm:py-24">
         <div
           ref={ctaReveal.ref}
@@ -214,11 +224,11 @@ export function HomePage({ onReserveClick }: HomePageProps) {
             <BotanicalMark className="h-4 w-8" color="#B66D50" />
           </div>
           <h2 className="mt-5 font-editorial text-4xl leading-[1.1] font-light text-[#2E2620] sm:text-[2.75rem]">
-            Regálate una pausa para crear algo memorable
+            ¿Buscas un taller o cotizar tu próximo evento?
           </h2>
           <p className="mt-4 text-sm leading-[1.85] font-light text-[#6C5E53] sm:text-base">
-            Consulta nuestras próximas fechas disponibles en Cancún o escríbenos directamente para
-            apartar tu lugar.
+            Escríbenos directamente por WhatsApp para apartar tu lugar en La Casa de Antonella o
+            cotizar tu montaje y catering con Eventos Antonella.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
@@ -229,13 +239,13 @@ export function HomePage({ onReserveClick }: HomePageProps) {
               className="btn-editorial inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#5D4D41] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" />
-              Reservar por WhatsApp
+              Escribir por WhatsApp
             </a>
             <Link
-              to="/proximas-experiencias"
+              to="/contacto"
               className="btn-editorial inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4C3AE] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] sm:w-auto"
             >
-              Ver próximas fechas
+              Ir a Contacto
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

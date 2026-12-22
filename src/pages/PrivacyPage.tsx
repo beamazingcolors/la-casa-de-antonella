@@ -48,8 +48,9 @@ export function PrivacyPage() {
               Los datos que ingresas en el formulario de reservación (nombre, medio de contacto y
               experiencia de interés) se validan en tu navegador y se utilizan exclusivamente para
               redactar tu mensaje directo hacia nuestro canal oficial de WhatsApp (
-              {BRAND_CONFIG.phone.display}) o Instagram ({BRAND_CONFIG.instagram.handle}). No
-              vendemos ni compartimos tu información con terceros.
+              {BRAND_CONFIG.phone.display}) o nuestros perfiles de Instagram (
+              {BRAND_CONFIG.instagram.workshops.handle} y {BRAND_CONFIG.instagram.events.handle}
+              ). No vendemos ni compartimos tu información con terceros.
             </p>
           </section>
 

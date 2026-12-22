@@ -1,40 +1,50 @@
 import type { PrivateEventOption } from '../types/experience';
 
+/**
+ * Servicios reales de Eventos Antonella (@eventos_antonella25):
+ * eventos sociales y corporativos, montaje, mobiliario, cristalería y catering.
+ */
 export const PRIVATE_EVENT_OPTIONS: PrivateEventOption[] = [
   {
-    id: 'cumpleanos',
-    title: 'Cumpleaños con encanto',
+    id: 'banquetes-completos',
+    tag: 'Catering',
+    title: 'Banquetes completos',
     description:
-      'Celebra un año más rodeada de tus personas favoritas creando una pieza especial en una mesa pensada y personalizada para ti.',
+      'Servicio integral de alimentos y atención para celebraciones sociales, bodas petit, cumpleaños y eventos empresariales en Cancún.',
   },
   {
-    id: 'amigas',
-    title: 'Reuniones entre amigas',
+    id: 'mesas-postres-dulces',
+    tag: 'Catering',
+    title: 'Mesas de postres y dulces',
     description:
-      'Cambia el plan habitual por una tarde de flores, pinceles, plática sin prisa y recuerdos que trascienden la mesa.',
+      'Estaciones curadas con pastel de celebración, cupcakes, postres individuales en vasito, bases doradas y señalética personalizada.',
   },
   {
-    id: 'celebraciones',
-    title: 'Celebraciones especiales',
+    id: 'canapes-charcuteria-coffee',
+    tag: 'Catering',
+    title: 'Canapés, charcutería y coffee break',
     description:
-      'Bridal showers, baby showers, despedidas íntimas o agradecimientos diseñados como un evento petit lleno de calidez.',
+      'Propuestas prácticas y cuidadas para reuniones íntimas, talleres creativos, activaciones de marca e integraciones corporativas.',
   },
   {
-    id: 'empresarial',
-    title: 'Integración empresarial',
+    id: 'mobiliario-cristaleria',
+    tag: 'Montaje',
+    title: 'Mobiliario y cristalería',
     description:
-      'Experiencias creativas para equipos que buscan fortalecer vínculos, despertar nuevas ideas y salir de la oficina en Cancún.',
+      'Mesas de banquete o redondas, sillas Tiffany/Chiavari, copas de color o cristal, vasos, cubertería dorada, bajoplatos y mantelería.',
   },
   {
-    id: 'eventos-privados',
-    title: 'Eventos privados petit',
+    id: 'ambientacion-arcos-backdrops',
+    tag: 'Ambientación',
+    title: 'Arcos orgánicos, backdrops y florería',
     description:
-      'Encuentros de pequeño formato con atención cercana, detalles de bienvenida personalizados y estética cuidada de principio a fin.',
+      'Arcos de globos en paleta personalizada, muros verdes, letreros neón, caballetes de bienvenida y centros de mesa con flor natural.',
   },
   {
-    id: 'personalizadas',
-    title: 'Experiencias a la medida',
+    id: 'celebraciones-medida',
+    tag: 'A la medida',
+    title: 'Cumpleaños, bodas petit y empresas',
     description:
-      'Cuéntanos la ocasión y el ambiente que imaginas: adaptamos la actividad creativa, la paleta y el formato a tu celebración.',
+      'Desde fiestas infantiles temáticas y aniversarios hasta celebraciones familiares o talleres privados con catering incluido.',
   },
 ];

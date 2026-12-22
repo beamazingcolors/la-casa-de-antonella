@@ -113,14 +113,14 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
           onClick={() => setActiveWorkshop(null)}
         >
           <div
-            className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-[#FAF7F2] shadow-2xl dark:bg-[#1E1916] md:grid-cols-12"
+            className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl bg-[#FAF7F2] shadow-2xl md:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveWorkshop(null)}
               aria-label="Cerrar detalle del taller"
-              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#D4C3AE] bg-[#FAF7F2]/95 text-[#2E2620] shadow-sm transition-colors hover:bg-[#E4D8C7]"
+              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4C3AE] bg-[#FAF7F2]/95 text-[#2E2620] shadow-sm transition-colors hover:bg-[#E4D8C7]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -130,6 +130,8 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
               alt={activeWorkshop.imageAlt}
               caption={activeWorkshop.title}
               label={activeWorkshop.categoryLabel}
+              actionLabel="Ver página del taller"
+              actionTo={`/talleres/${activeWorkshop.slug}`}
               containerClassName="h-64 w-full md:col-span-5 md:h-full"
               className="h-full w-full object-cover"
             />
@@ -191,7 +193,7 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
                     setActiveWorkshop(null);
                     onReserveClick(title);
                   }}
-                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
                 >
                   Reservar este taller
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -199,7 +201,7 @@ export function Workshops({ onReserveClick, standalone = false }: WorkshopsProps
                 <Link
                   to={`/talleres/${activeWorkshop.slug}`}
                   onClick={() => setActiveWorkshop(null)}
-                  className="btn-editorial inline-flex items-center justify-center border border-[#D4C3AE] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+                  className="btn-editorial inline-flex items-center justify-center rounded-full border border-[#D4C3AE] px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   Ver página del taller
                 </Link>
@@ -226,7 +228,7 @@ function WorkshopCard({
   return (
     <article
       ref={cardReveal.ref}
-      className={`reveal group flex flex-col overflow-hidden bg-[#FAF7F2] transition-all duration-500 hover:shadow-[0_24px_54px_rgba(46,38,32,0.09)] ${
+      className={`reveal group flex flex-col overflow-hidden rounded-2xl bg-[#FAF7F2] shadow-[0_12px_32px_rgba(46,38,32,0.06)] transition-all duration-500 hover:shadow-[0_24px_54px_rgba(46,38,32,0.1)] ${
         cardReveal.isVisible ? 'is-visible' : ''
       }`}
     >
@@ -235,6 +237,8 @@ function WorkshopCard({
         alt={workshop.imageAlt}
         caption={workshop.title}
         label={workshop.categoryLabel}
+        actionLabel="Ver página del taller"
+        actionTo={`/talleres/${workshop.slug}`}
         containerClassName="aspect-[4/3] bg-[#E4D8C7]"
         className="editorial-image-zoom h-full w-full object-cover"
       />
@@ -261,7 +265,7 @@ function WorkshopCard({
           <button
             type="button"
             onClick={onReserve}
-            className="btn-editorial inline-flex cursor-pointer items-center gap-2 bg-[#5D4D41] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+            className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
           >
             Reservar
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -269,7 +273,7 @@ function WorkshopCard({
           <button
             type="button"
             onClick={onOpenDetails}
-            className="btn-editorial cursor-pointer border border-[#D4C3AE] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] hover:text-[#2E2620]"
+            className="btn-editorial cursor-pointer rounded-full border border-[#D4C3AE] px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] hover:text-[#2E2620]"
           >
             Conocer más
           </button>

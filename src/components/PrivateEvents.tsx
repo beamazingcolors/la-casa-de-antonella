@@ -80,7 +80,7 @@ export function PrivateEvents({
               <button
                 type="button"
                 onClick={onDesignExperienceClick}
-                className="btn-editorial inline-flex cursor-pointer items-center gap-2.5 bg-[#FAF7F2] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
+                className="btn-editorial inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#FAF7F2] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
               >
                 Cotiza tu evento o catering
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -104,7 +104,9 @@ export function PrivateEvents({
               alt="Banquete al aire libre en jardín con velas, flores y montaje de Eventos Antonella"
               caption="Montaje y banquete al aire libre de Eventos Antonella en Cancún"
               label="Eventos Antonella"
-              containerClassName="aspect-[4/3] rounded-[2px] bg-[#43372E]"
+              actionLabel="Cotizar evento"
+              actionTo="/contacto"
+              containerClassName="aspect-[4/3] rounded-2xl bg-[#43372E]"
               className="h-full w-full object-cover"
             />
           </div>
@@ -118,12 +120,14 @@ export function PrivateEvents({
           }`}
         >
           {EVENT_SHOWCASE.map((shot) => (
-            <div key={shot.label} className="overflow-hidden rounded-[2px] bg-[#4A3D33]">
+            <div key={shot.label} className="overflow-hidden rounded-2xl bg-[#4A3D33]">
               <ClickableImage
                 src={shot.image}
                 alt={shot.alt}
                 caption={shot.alt}
                 label={shot.label}
+                actionLabel="Cotizar servicio"
+                actionTo="/contacto"
                 containerClassName="aspect-[4/3]"
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
               />

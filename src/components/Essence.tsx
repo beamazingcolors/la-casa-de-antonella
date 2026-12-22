@@ -33,18 +33,24 @@ const ATMOSPHERE_VIGNETTES = [
     alt: 'Manos trabajando con flores frescas y follaje en La Casa de Antonella',
     title: 'Talleres con La Casa de Antonella',
     caption: 'Materiales preparados, guía paso a paso y mesas cálidas para disfrutar sin prisa.',
+    actionLabel: 'Explorar talleres',
+    actionTo: '/talleres',
   },
   {
     image: assetUrl('images/ig-mauve-detalle.jpg'),
     alt: 'Detalle real de papelería, cristalería y decoración floral de Eventos Antonella',
     title: 'Montaje con Eventos Antonella',
     caption: 'Mobiliario, cristalería, mantelería y diseño floral curado para cada ocasión.',
+    actionLabel: 'Ver Eventos y Catering',
+    actionTo: '/eventos',
   },
   {
     image: assetUrl('images/editorial-banquete.jpg'),
     alt: 'Mesa larga vestida con servicio de banquete y flores para celebración privada',
     title: 'Catering y mesas de postres',
     caption: 'Desde coffee break y charcutería hasta estaciones de postres y banquetes completos.',
+    actionLabel: 'Cotizar evento o catering',
+    actionTo: '/contacto',
   },
 ];
 
@@ -103,13 +109,15 @@ export function Essence({ standalone = false }: EssenceProps) {
 
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-[420px] space-y-3 lg:ml-auto lg:mr-0">
-              <div className="overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
+              <div className="overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <ClickableImage
                   src={assetUrl('images/ig-joyero-bienvenida.jpg')}
                   alt="Mesa real de pintura en joyeros con folleto de bienvenida de La Casa de Antonella"
                   caption="Experiencia creativa de bienvenida en La Casa de Antonella"
                   label="La Casa de Antonella"
-                  containerClassName="aspect-[4/3] w-full"
+                  actionLabel="Ver talleres"
+                  actionTo="/talleres"
+                  containerClassName="aspect-[4/3] w-full rounded-xl"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -130,7 +138,7 @@ export function Essence({ standalone = false }: EssenceProps) {
           {PILLARS.map((pillar) => (
             <div
               key={pillar.numeral}
-              className="border border-[#E4D8C7] bg-[#F2EBE0]/55 p-6 transition-colors hover:border-[#C49589] sm:p-7"
+              className="rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0]/55 p-6 transition-colors hover:border-[#C49589] sm:p-7"
             >
               <span className="font-editorial text-lg italic text-[#B66D50]">
                 {pillar.numeral}
@@ -178,15 +186,19 @@ export function Essence({ standalone = false }: EssenceProps) {
                     alt={item.alt}
                     caption={item.caption}
                     label={item.title}
-                    containerClassName="aspect-[16/10] w-full bg-[#E4D8C7]"
+                    actionLabel={item.actionLabel}
+                    actionTo={item.actionTo}
+                    containerClassName="aspect-[16/10] w-full rounded-2xl bg-[#E4D8C7]"
                     className="editorial-image-zoom h-full w-full object-cover"
                   />
-                  <h3 className="mt-3.5 font-editorial text-2xl font-normal text-[#2E2620]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed font-light text-[#6C5E53]">
-                    {item.caption}
-                  </p>
+                  <Link to={item.actionTo} className="block">
+                    <h3 className="mt-3.5 font-editorial text-2xl font-normal text-[#2E2620] transition-colors group-hover:text-[#B66D50]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed font-light text-[#6C5E53]">
+                      {item.caption}
+                    </p>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -194,14 +206,14 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="mt-12 flex flex-wrap items-center gap-4">
               <Link
                 to="/talleres"
-                className="btn-editorial inline-flex items-center gap-2.5 bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2.5 rounded-full bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Explorar Talleres
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/eventos"
-                className="btn-editorial inline-flex items-center gap-2 border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+                className="btn-editorial inline-flex items-center gap-2 rounded-full border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
                 Explorar Eventos y Catering
               </Link>

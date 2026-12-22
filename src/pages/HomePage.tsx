@@ -70,32 +70,44 @@ export function HomePage() {
           {/* Díptico fotográfico real de ambas divisiones */}
           <div className="lg:col-span-6">
             <div className="grid grid-cols-12 items-end gap-4">
-              <div className="col-span-7 overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
+              <div className="col-span-7 overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <ClickableImage
                   src={assetUrl('images/ig-paint-sip.jpg')}
                   alt="Mesa real de Paint & Sip y picnic creativo de La Casa de Antonella en Instagram"
                   caption="La Casa de Antonella — Talleres creativos en Cancún"
                   label="La Casa de Antonella"
-                  containerClassName="aspect-[4/3.5] w-full"
+                  actionLabel="Explorar talleres"
+                  actionTo="/talleres"
+                  containerClassName="aspect-[4/3.5] w-full rounded-xl"
                   className="h-full w-full object-cover"
                 />
-                <p className="pt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7E8C74]">
-                  La Casa de Antonella — Talleres
-                </p>
+                <Link
+                  to="/talleres"
+                  className="group flex items-center justify-between pt-2.5 px-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7E8C74] transition-colors hover:text-[#2E2620]"
+                >
+                  <span>La Casa de Antonella — Talleres</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
               </div>
               <div className="col-span-5 space-y-3">
-                <div className="overflow-hidden rounded-[2px] border border-[#E4D8C7] bg-[#F2EBE0] p-2 shadow-[0_12px_28px_rgba(46,38,32,0.05)]">
+                <div className="overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_12px_28px_rgba(46,38,32,0.05)]">
                   <ClickableImage
                     src={assetUrl('images/ig-mauve-mesa.jpg')}
                     alt="Montaje real de mesa en tonos mauve y floral de Eventos Antonella en Instagram"
                     caption="Eventos Antonella — Montajes, flores y mesas de celebración"
                     label="Eventos Antonella"
-                    containerClassName="aspect-[4/4.2] w-full"
+                    actionLabel="Ir a Eventos y Catering"
+                    actionTo="/eventos"
+                    containerClassName="aspect-[4/4.2] w-full rounded-xl"
                     className="h-full w-full object-cover"
                   />
-                  <p className="pt-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#B66D50]">
-                    Eventos Antonella
-                  </p>
+                  <Link
+                    to="/eventos"
+                    className="group flex items-center justify-between pt-2.5 px-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#B66D50] transition-colors hover:text-[#2E2620]"
+                  >
+                    <span>Eventos Antonella</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -134,13 +146,15 @@ export function HomePage() {
             {WORKSHOPS.map((workshop) => (
               <article
                 key={workshop.id}
-                className="group overflow-hidden bg-[#FAF7F2] transition-shadow duration-500 hover:shadow-[0_18px_40px_rgba(46,38,32,0.08)]"
+                className="group overflow-hidden rounded-2xl bg-[#FAF7F2] shadow-[0_10px_28px_rgba(46,38,32,0.05)] transition-shadow duration-500 hover:shadow-[0_18px_40px_rgba(46,38,32,0.1)]"
               >
                 <ClickableImage
                   src={workshop.image}
                   alt={workshop.imageAlt}
                   caption={workshop.title}
                   label={workshop.categoryLabel}
+                  actionLabel="Ver este taller"
+                  actionTo={`/talleres/${workshop.slug}`}
                   containerClassName="aspect-[4/3] bg-[#E4D8C7]"
                   className="editorial-image-zoom h-full w-full object-cover"
                 />
@@ -151,6 +165,10 @@ export function HomePage() {
                   <h3 className="mt-1.5 font-editorial text-xl leading-snug font-normal text-[#2E2620] transition-colors group-hover:text-[#B66D50]">
                     {workshop.title}
                   </h3>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] transition-colors group-hover:text-[#B66D50]">
+                    Ver taller
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
                 </Link>
               </article>
             ))}
@@ -180,7 +198,7 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 to="/eventos"
-                className="btn-editorial inline-flex items-center gap-2.5 bg-[#FAF7F2] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
+                className="btn-editorial inline-flex items-center gap-2.5 rounded-full bg-[#FAF7F2] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#2E2620] hover:bg-[#E8D2C8]"
               >
                 Explorar Eventos y Catering
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -189,13 +207,15 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="mx-auto grid max-w-[430px] grid-cols-2 gap-3 lg:ml-auto lg:mr-0">
+            <div className="mx-auto grid max-w-[430px] grid-cols-2 gap-3.5 lg:ml-auto lg:mr-0">
               <ClickableImage
                 src={assetUrl('images/evento-mesa-capri.jpg')}
                 alt="Mesa vestida con copas cobalto, hortensias y aros dorados de Eventos Antonella"
                 caption="Montaje Capri con flores frescas y cristalería de Eventos Antonella"
                 label="Eventos Antonella"
-                containerClassName="aspect-[4/4.2] rounded-[2px] bg-[#43372E]"
+                actionLabel="Explorar Eventos y Catering"
+                actionTo="/eventos"
+                containerClassName="aspect-[4/4.2] rounded-2xl bg-[#43372E]"
                 className="h-full w-full object-cover"
               />
               <ClickableImage
@@ -203,7 +223,9 @@ export function HomePage() {
                 alt="Mesa de postres, pastel y letrero neón Happy Birthday de Eventos Antonella"
                 caption="Mesa de postres, cupcakes y pastel temático de Eventos Antonella"
                 label="Catering y Postres"
-                containerClassName="aspect-[4/4.2] rounded-[2px] bg-[#43372E]"
+                actionLabel="Explorar Eventos y Catering"
+                actionTo="/eventos"
+                containerClassName="aspect-[4/4.2] rounded-2xl bg-[#43372E]"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -235,14 +257,14 @@ export function HomePage() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-editorial inline-flex w-full items-center justify-center gap-2.5 bg-[#5D4D41] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] sm:w-auto"
+              className="btn-editorial inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#5D4D41] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" />
               Escribir por WhatsApp
             </a>
             <Link
               to="/contacto"
-              className="btn-editorial inline-flex w-full items-center justify-center gap-2 border border-[#D4C3AE] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] sm:w-auto"
+              className="btn-editorial inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4C3AE] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41] sm:w-auto"
             >
               Ir a Contacto
               <ArrowRight className="h-3.5 w-3.5" />

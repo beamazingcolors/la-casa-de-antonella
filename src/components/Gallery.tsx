@@ -94,12 +94,19 @@ export function Gallery({ standalone = false }: GalleryProps) {
           }`}
         >
           {items.map((item) => (
-            <figure key={item.id} className="group relative overflow-hidden bg-[#F2EBE0]">
+            <figure
+              key={item.id}
+              className="group relative overflow-hidden rounded-2xl bg-[#F2EBE0] shadow-[0_10px_28px_rgba(46,38,32,0.05)]"
+            >
               <ClickableImage
                 src={item.image}
                 alt={item.alt}
                 caption={item.caption}
                 label={`${item.brandLabel} — ${item.category}`}
+                actionLabel={
+                  item.brand === 'talleres' ? 'Explorar talleres' : 'Ver Eventos y Catering'
+                }
+                actionTo={item.brand === 'talleres' ? '/talleres' : '/eventos'}
                 containerClassName="aspect-[4/3] w-full bg-[#E4D8C7]"
                 className="editorial-image-zoom h-full w-full object-cover"
               />
@@ -119,7 +126,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
 
         {/* Puente doble hacia ambos perfiles de Instagram */}
         <div className="mt-14 grid grid-cols-1 gap-6 border-y border-[#E4D8C7] py-10 md:grid-cols-2">
-          <div className="flex flex-col justify-between gap-4 border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#B66D50]">
                 <InstagramIcon className="h-4 w-4" />
@@ -137,7 +144,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
                 href={BRAND_CONFIG.instagram.workshops.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-editorial inline-flex items-center gap-2 bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Seguir Talleres
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -145,7 +152,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-4 border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0]/45 p-6">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#7E8C74]">
                 <InstagramIcon className="h-4 w-4" />
@@ -164,7 +171,7 @@ export function Gallery({ standalone = false }: GalleryProps) {
                 href={BRAND_CONFIG.instagram.events.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-editorial inline-flex items-center gap-2 bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Seguir Eventos
                 <ArrowUpRight className="h-3.5 w-3.5" />

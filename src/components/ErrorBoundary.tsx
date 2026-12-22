@@ -37,14 +37,14 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="btn-editorial inline-flex cursor-pointer items-center gap-2 bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+              className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Recargar página
             </button>
             <a
               href={import.meta.env.BASE_URL}
-              className="btn-editorial border border-[#D4C3AE] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+              className="btn-editorial rounded-full border border-[#D4C3AE] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
             >
               Volver al inicio
             </a>

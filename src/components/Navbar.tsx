@@ -91,12 +91,12 @@ export function Navbar({ onReserveClick }: NavbarProps) {
             ))}
           </nav>
 
-          {/* CTA Reservar escritorio (líneas arquitectónicas, sin píldoras) */}
+          {/* CTA Reservar escritorio */}
           <div className="hidden items-center lg:flex">
             <button
               type="button"
               onClick={() => onReserveClick()}
-              className={`btn-editorial cursor-pointer px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] ${
+              className={`btn-editorial cursor-pointer rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] ${
                 transparentOverHero
                   ? 'border border-[#FAF7F2]/70 bg-[#FAF7F2]/15 text-[#FAF7F2] backdrop-blur-sm hover:bg-[#FAF7F2] hover:text-[#2E2620]'
                   : 'bg-[#5D4D41] text-[#FAF7F2] hover:bg-[#43372E]'
@@ -110,7 +110,7 @@ export function Navbar({ onReserveClick }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors lg:hidden ${
+            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-colors lg:hidden ${
               transparentOverHero
                 ? 'text-[#FAF7F2] hover:bg-white/10'
                 : 'text-[#2E2620] hover:bg-[#F2EBE0]'
@@ -168,7 +168,7 @@ export function Navbar({ onReserveClick }: NavbarProps) {
                 setMobileOpen(false);
                 onReserveClick();
               }}
-              className="btn-editorial w-full cursor-pointer bg-[#5D4D41] px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#43372E]"
+              className="btn-editorial w-full cursor-pointer rounded-full bg-[#5D4D41] px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF7F2] hover:bg-[#43372E]"
             >
               Reservar o cotizar
             </button>

@@ -76,7 +76,7 @@ export function PrivacyPage() {
             <h2 className="font-editorial text-2xl font-normal text-[#2E2620] dark:text-[#F4EDE4]">
               3. Preferencias de analítica
             </h2>
-            <div className="rounded-sm border border-[#E4D8C7] bg-[#F2EBE0]/65 p-5 dark:border-[#362D27] dark:bg-[#211B17]">
+            <div className="rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0]/65 p-5">
               <p className="text-xs leading-relaxed text-[#5D4D41] dark:text-[#C8BAAC]">
                 Estado actual de cookies analíticas:{' '}
                 <strong className="font-medium text-[#2E2620] dark:text-[#FAF7F2]">
@@ -87,14 +87,14 @@ export function PrivacyPage() {
                 <button
                   type="button"
                   onClick={() => handleSave(true)}
-                  className="btn-editorial cursor-pointer bg-[#5D4D41] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#43372E]"
+                  className="btn-editorial cursor-pointer rounded-full bg-[#5D4D41] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#43372E]"
                 >
                   Permitir analítica
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSave(false)}
-                  className="btn-editorial cursor-pointer border border-[#D4C3AE] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
+                  className="btn-editorial cursor-pointer rounded-full border border-[#D4C3AE] px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   Mantener solo esenciales
                 </button>

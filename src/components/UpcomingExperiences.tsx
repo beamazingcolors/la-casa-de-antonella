@@ -91,13 +91,15 @@ export function UpcomingExperiences({
           {items.map((item) => (
             <article
               key={item.id}
-              className="group grid grid-cols-1 overflow-hidden border border-[#E4D8C7] bg-[#FAF7F2] transition-all duration-400 hover:border-[#C49589] hover:shadow-[0_18px_40px_rgba(46,38,32,0.06)] sm:grid-cols-12"
+              className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#FAF7F2] shadow-[0_10px_28px_rgba(46,38,32,0.04)] transition-all duration-400 hover:border-[#C49589] hover:shadow-[0_18px_40px_rgba(46,38,32,0.08)] sm:grid-cols-12"
             >
               <ClickableImage
                 src={item.image}
                 alt={item.imageAlt}
                 caption={item.title}
                 label={`${item.typeLabel} — ${item.categoryLabel}`}
+                actionLabel="Solicitar fecha"
+                actionTo="/contacto"
                 containerClassName="aspect-[4/3] bg-[#E4D8C7] sm:col-span-5 sm:aspect-auto"
                 className="editorial-image-zoom h-full w-full object-cover"
               />

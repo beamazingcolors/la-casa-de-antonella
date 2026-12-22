@@ -44,7 +44,9 @@ export function WorkshopDetailPage({ onReserveClick }: WorkshopDetailPageProps) 
             alt={workshop.imageAlt}
             caption={workshop.title}
             label={workshop.categoryLabel}
-            containerClassName="aspect-[4/5] bg-[#E4D8C7] lg:col-span-5"
+            actionLabel="Reservar este taller"
+            actionTo="/contacto"
+            containerClassName="aspect-[4/5] rounded-2xl bg-[#E4D8C7] lg:col-span-5"
             className="h-full w-full object-cover"
           />
 
@@ -96,14 +98,14 @@ export function WorkshopDetailPage({ onReserveClick }: WorkshopDetailPageProps) 
               <button
                 type="button"
                 onClick={() => onReserveClick(workshop.title, 'taller-individual')}
-                className="btn-editorial inline-flex cursor-pointer items-center gap-2 bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+                className="btn-editorial inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#5D4D41] px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
               >
                 Reservar este taller
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
               <Link
                 to="/eventos"
-                className="btn-editorial inline-flex items-center border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+                className="btn-editorial inline-flex items-center rounded-full border border-[#D4C3AE] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
               >
                 Pedir con evento o catering
               </Link>

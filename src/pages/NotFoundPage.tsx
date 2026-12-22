@@ -31,14 +31,14 @@ export function NotFoundPage() {
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to="/"
-            className="btn-editorial inline-flex items-center gap-2 bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
+            className="btn-editorial inline-flex items-center gap-2 rounded-full bg-[#5D4D41] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Volver al inicio
           </Link>
           <Link
             to="/talleres"
-            className="btn-editorial inline-flex items-center gap-2 border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
+            className="btn-editorial inline-flex items-center gap-2 rounded-full border border-[#D4C3AE] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5D4D41] hover:border-[#5D4D41]"
           >
             Explorar talleres
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -13,11 +13,11 @@ document.documentElement.classList.remove('dark');
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <ImageLightboxProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <ImageLightboxProvider>
           <App />
-        </BrowserRouter>
-      </ImageLightboxProvider>
+        </ImageLightboxProvider>
+      </BrowserRouter>
     </ErrorBoundary>
   </StrictMode>
 );

@@ -213,9 +213,9 @@ export function ContactBooking({
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#F2EBE0]/60 p-4 transition-all hover:border-[#7E8C74] hover:bg-[#F2EBE0]"
+                  className="group flex items-start gap-4 rounded-xl border border-[#E4D8C7] bg-[#F2EBE0]/60 p-4 transition-all hover:border-[#7E8C74] hover:bg-[#F2EBE0]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#7E8C74] text-[#FAF7F2]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7E8C74] text-[#FAF7F2]">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -234,9 +234,9 @@ export function ContactBooking({
 
                 <a
                   href={BRAND_CONFIG.phone.telHref}
-                  className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
+                  className="group flex items-start gap-4 rounded-xl border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#F2EBE0] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2EBE0] text-[#5D4D41]">
                     <Phone className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -254,9 +254,9 @@ export function ContactBooking({
                   href={BRAND_CONFIG.instagram.workshops.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
+                  className="group flex items-start gap-4 rounded-xl border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#E8D2C8] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8D2C8] text-[#5D4D41]">
                     <InstagramIcon className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -274,9 +274,9 @@ export function ContactBooking({
                   href={BRAND_CONFIG.instagram.events.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-4 rounded-sm border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
+                  className="group flex items-start gap-4 rounded-xl border border-[#E4D8C7] bg-[#FAF7F2] p-4 transition-all hover:border-[#C49589]"
                 >
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#E4D8C7] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E4D8C7] text-[#5D4D41]">
                     <InstagramIcon className="h-4 w-4" />
                   </span>
                   <div className="flex-1">
@@ -291,7 +291,7 @@ export function ContactBooking({
                 </a>
 
                 <div className="flex items-start gap-4 p-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#F2EBE0] text-[#5D4D41]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F2EBE0] text-[#5D4D41]">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
@@ -312,7 +312,7 @@ export function ContactBooking({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-[#E4D8C7] bg-[#F2EBE0]/65 p-6 sm:p-10"
+              className="rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0]/65 p-6 sm:p-10"
             >
               <div className="flex flex-col justify-between gap-3 border-b border-[#E4D8C7] pb-6 sm:flex-row sm:items-end">
                 <div>
@@ -356,7 +356,7 @@ export function ContactBooking({
                             setExperienceInterest('Evento completo, mobiliario y catering');
                           }
                         }}
-                        className={`btn-editorial cursor-pointer rounded-sm border px-3.5 py-2.5 text-left text-xs ${
+                        className={`btn-editorial cursor-pointer rounded-xl border px-3.5 py-2.5 text-left text-xs ${
                           visitMode === mode
                             ? 'border-[#5D4D41] bg-[#5D4D41] text-[#FAF7F2]'
                             : 'border-[#D4C3AE] bg-[#FAF7F2]/80 text-[#5D4D41] hover:border-[#5D4D41]'
@@ -515,7 +515,7 @@ export function ContactBooking({
                 <button
                   type="submit"
                   disabled={!rateLimit.allowed}
-                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 bg-[#5D4D41] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] disabled:cursor-not-allowed disabled:opacity-55"
+                  className="btn-editorial inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#5D4D41] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#43372E] disabled:cursor-not-allowed disabled:opacity-55"
                 >
                   <MessageCircle className="h-4 w-4" />
                   {rateLimit.allowed
@@ -526,7 +526,7 @@ export function ContactBooking({
                 <button
                   type="button"
                   onClick={handleCopyForInstagram}
-                  className="btn-editorial inline-flex cursor-pointer items-center justify-center gap-2 border border-[#D4C3AE] bg-[#FAF7F2] px-5 py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
+                  className="btn-editorial inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-[#D4C3AE] bg-[#FAF7F2] px-5 py-4 text-xs font-medium uppercase tracking-[0.14em] text-[#5D4D41] hover:border-[#5D4D41]"
                 >
                   {copied ? (
                     <>

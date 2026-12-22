@@ -1,5 +1,5 @@
 import type { Workshop, WorkshopCategory } from '../types/experience';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 
 export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
   { id: 'diseno-floral', label: 'Diseño floral y florería', shortLabel: 'Diseño floral' },
@@ -33,7 +33,7 @@ export const WORKSHOPS: Workshop[] = [
       'Una experiencia guiada paso a paso para disfrutar con calma',
     ],
     idealFor: 'Amantes de las flores, la estética natural y los detalles hechos a mano.',
-    image: assetUrl('images/ig-ramos-flores.jpg'),
+    image: IMAGES.igRamosFlores,
     imageAlt: 'Participantes reales del taller de diseño floral sosteniendo sus ramos en La Casa de Antonella',
     featured: true,
   },
@@ -54,7 +54,7 @@ export const WORKSHOPS: Workshop[] = [
       'Ambiente cálido ideal para venir sola, con amigas o en equipo',
     ],
     idealFor: 'Personas curiosas que buscan vivir una experiencia creativa diferente en Cancún.',
-    image: assetUrl('images/taller-calabaza-hoja.jpg'),
+    image: IMAGES.tallerCalabazaHoja,
     imageAlt: 'Mesa real del Taller Calabaza Floral con guía impresa de La Casa de Antonella',
     featured: true,
   },
@@ -75,7 +75,7 @@ export const WORKSHOPS: Workshop[] = [
       'Una obra creada por ti para llevar a casa y recordar la tarde',
     ],
     idealFor: 'Quienes desean regalarse una pausa artística, solas o acompañadas.',
-    image: assetUrl('images/editorial-pintura.jpg'),
+    image: IMAGES.editorialPintura,
     imageAlt: 'Mesa de taller de pintura con paleta, acuarela, pinceles y luz natural',
     featured: true,
   },
@@ -96,7 +96,7 @@ export const WORKSHOPS: Workshop[] = [
       'Atención personalizada de nuestro equipo durante toda la sesión',
     ],
     idealFor: 'Grupos de amigas, equipos de trabajo y anfitrionas amantes de los detalles.',
-    image: assetUrl('images/taller-anfitrionas.jpg'),
+    image: IMAGES.tallerAnfitrionas,
     imageAlt: 'Anfitrionas de La Casa de Antonella junto al caballete de bienvenida del taller',
     featured: true,
   },

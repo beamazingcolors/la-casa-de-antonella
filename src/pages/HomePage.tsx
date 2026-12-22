@@ -7,7 +7,7 @@ import { WORKSHOPS } from '../data/workshops';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../config/brand';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 
 export function HomePage() {
   usePageMeta({
@@ -72,7 +72,7 @@ export function HomePage() {
             <div className="grid grid-cols-12 items-end gap-4">
               <div className="col-span-7 overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <ClickableImage
-                  src={assetUrl('images/ig-paint-sip.jpg')}
+                  src={IMAGES.igPaintSip}
                   alt="Mesa real de Paint & Sip y picnic creativo de La Casa de Antonella en Instagram"
                   caption="La Casa de Antonella — Talleres creativos en Cancún"
                   label="La Casa de Antonella"
@@ -92,7 +92,7 @@ export function HomePage() {
               <div className="col-span-5 space-y-3">
                 <div className="overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_12px_28px_rgba(46,38,32,0.05)]">
                   <ClickableImage
-                    src={assetUrl('images/ig-mauve-mesa.jpg')}
+                    src={IMAGES.igMauveMesa}
                     alt="Montaje real de mesa en tonos mauve y floral de Eventos Antonella en Instagram"
                     caption="Eventos Antonella — Montajes, flores y mesas de celebración"
                     label="Eventos Antonella"
@@ -209,7 +209,7 @@ export function HomePage() {
           <div className="lg:col-span-5">
             <div className="mx-auto grid max-w-[430px] grid-cols-2 gap-3.5 lg:ml-auto lg:mr-0">
               <ClickableImage
-                src={assetUrl('images/evento-mesa-capri.jpg')}
+                src={IMAGES.eventoMesaCapri}
                 alt="Mesa vestida con copas cobalto, hortensias y aros dorados de Eventos Antonella"
                 caption="Montaje Capri con flores frescas y cristalería de Eventos Antonella"
                 label="Eventos Antonella"
@@ -219,7 +219,7 @@ export function HomePage() {
                 className="h-full w-full object-cover"
               />
               <ClickableImage
-                src={assetUrl('images/evento-mesa-postres.jpg')}
+                src={IMAGES.eventoMesaPostres}
                 alt="Mesa de postres, pastel y letrero neón Happy Birthday de Eventos Antonella"
                 caption="Mesa de postres, cupcakes y pastel temático de Eventos Antonella"
                 label="Catering y Postres"

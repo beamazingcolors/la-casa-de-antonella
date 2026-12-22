@@ -4,7 +4,7 @@ import { BRAND_CONFIG } from '../config/brand';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { BotanicalMark, InstagramIcon } from './BrandEmblem';
 import { ClickableImage } from './ClickableImage';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 
 interface PrivateEventsProps {
   onDesignExperienceClick: () => void;
@@ -13,22 +13,22 @@ interface PrivateEventsProps {
 
 const EVENT_SHOWCASE = [
   {
-    image: assetUrl('images/evento-mesa-salvia.jpg'),
+    image: IMAGES.eventoMesaSalvia,
     alt: 'Mesa vestida con gasa verde salvia, bajoplatos rústicos y copas verdes grabadas',
     label: 'Ambientación de mesas',
   },
   {
-    image: assetUrl('images/evento-arco-organico.jpg'),
+    image: IMAGES.eventoArcoOrganico,
     alt: 'Arco orgánico de globos en tonos verde salvia, terracota y mostaza con estación de dulces',
     label: 'Arcos orgánicos y dulces',
   },
   {
-    image: assetUrl('images/ig-boda-mesa.jpg'),
+    image: IMAGES.igBodaMesa,
     alt: 'Mesa nupcial con florero de alabastro, cristalería y montaje romántico en Instagram de Eventos Antonella',
     label: 'Bodas y celebraciones',
   },
   {
-    image: assetUrl('images/evento-caballete.jpg'),
+    image: IMAGES.eventoCaballete,
     alt: 'Caballete de bienvenida personalizado para eventos y recepciones de Eventos Antonella',
     label: 'Señalética y bienvenida',
   },
@@ -100,7 +100,7 @@ export function PrivateEvents({
 
           <div className="lg:col-span-6">
             <ClickableImage
-              src={assetUrl('images/ig-jardin-banquete.jpg')}
+              src={IMAGES.igJardinBanquete}
               alt="Banquete al aire libre en jardín con velas, flores y montaje de Eventos Antonella"
               caption="Montaje y banquete al aire libre de Eventos Antonella en Cancún"
               label="Eventos Antonella"

@@ -1,5 +1,5 @@
 import type { UpcomingExperience, UpcomingType } from '../types/experience';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 
 export const UPCOMING_FILTERS: { id: 'todas' | UpcomingType; label: string }[] = [
   { id: 'todas', label: 'Todas las experiencias' },
@@ -20,7 +20,7 @@ export const UPCOMING_EXPERIENCES: UpcomingExperience[] = [
       'Nuestro clásico encuentro estacional para diseñar un arreglo floral natural sobre calabaza fresca con guía paso a paso y convivencia.',
     status: 'lista-espera',
     statusLabel: 'Próxima edición por anunciar',
-    image: assetUrl('images/taller-flores-otono.jpg'),
+    image: IMAGES.tallerFloresOtono,
     imageAlt: 'Flores frescas de temporada y calabazas del Taller Calabaza Floral',
   },
   {
@@ -33,7 +33,7 @@ export const UPCOMING_EXPERIENCES: UpcomingExperience[] = [
       'Una sesión dedicada a diseñar y tejer arreglos con flores frescas de temporada y follajes orgánicos en una mesa íntima.',
     status: 'lista-espera',
     statusLabel: 'Próxima fecha por anunciar',
-    image: assetUrl('images/editorial-floreria.jpg'),
+    image: IMAGES.editorialFloreria,
     imageAlt: 'Flores frescas y follaje preparados para taller de florería',
   },
   {
@@ -46,7 +46,7 @@ export const UPCOMING_EXPERIENCES: UpcomingExperience[] = [
       'Explora transparencias, color y motivos botánicos para crear una pieza luminosa paso a paso, ideal incluso si nunca has pintado.',
     status: 'por-anunciar',
     statusLabel: 'Consulta próxima edición',
-    image: assetUrl('images/editorial-materiales.jpg'),
+    image: IMAGES.editorialMateriales,
     imageAlt: 'Materiales creativos y detalles botánicos para mesa de taller',
   },
   {
@@ -59,7 +59,7 @@ export const UPCOMING_EXPERIENCES: UpcomingExperience[] = [
       'Llevamos la mesa creativa a tu empresa, reunión entre amigas o celebración petit con opción de coffee break y montaje completo.',
     status: 'bajo-solicitud',
     statusLabel: 'Disponible bajo solicitud',
-    image: assetUrl('images/taller-mesa-otono.jpg'),
+    image: IMAGES.tallerMesaOtono,
     imageAlt: 'Mesas montadas para taller grupal con flores y detalles naturales',
   },
 ];

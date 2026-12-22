@@ -2,15 +2,15 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BotanicalMark } from './BrandEmblem';
 import { ClickableImage } from './ClickableImage';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 import { useImageLightbox } from '../context/ImageLightboxContext';
 
 export function Hero() {
   const { openLightbox } = useImageLightbox();
-  const heroSrc = assetUrl('images/hero-principal.jpg');
+  const heroSrc = IMAGES.heroPrincipal;
   const heroAlt =
     'Montaje real de mesa con cristalería azul, flores frescas y detalles de Eventos Antonella en Cancún';
-  const showcaseSrc = assetUrl('images/taller-flores-otono.jpg');
+  const showcaseSrc = IMAGES.tallerFloresOtono;
   const showcaseAlt =
     'Mesa real del Taller Calabaza Floral con flores frescas de temporada en La Casa de Antonella';
 

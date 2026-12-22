@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { BotanicalMark } from './BrandEmblem';
 import { ClickableImage } from './ClickableImage';
-import { assetUrl } from '../utils/assets';
+import { IMAGES } from '../assets/images';
 
 interface EssenceProps {
   standalone?: boolean;
@@ -29,7 +29,7 @@ const PILLARS = [
 
 const ATMOSPHERE_VIGNETTES = [
   {
-    image: assetUrl('images/editorial-manos-flores.jpg'),
+    image: IMAGES.editorialManosFlores,
     alt: 'Manos trabajando con flores frescas y follaje en La Casa de Antonella',
     title: 'Talleres con La Casa de Antonella',
     caption: 'Materiales preparados, guía paso a paso y mesas cálidas para disfrutar sin prisa.',
@@ -37,7 +37,7 @@ const ATMOSPHERE_VIGNETTES = [
     actionTo: '/talleres',
   },
   {
-    image: assetUrl('images/ig-mauve-detalle.jpg'),
+    image: IMAGES.igMauveDetalle,
     alt: 'Detalle real de papelería, cristalería y decoración floral de Eventos Antonella',
     title: 'Montaje con Eventos Antonella',
     caption: 'Mobiliario, cristalería, mantelería y diseño floral curado para cada ocasión.',
@@ -45,7 +45,7 @@ const ATMOSPHERE_VIGNETTES = [
     actionTo: '/eventos',
   },
   {
-    image: assetUrl('images/editorial-banquete.jpg'),
+    image: IMAGES.editorialBanquete,
     alt: 'Mesa larga vestida con servicio de banquete y flores para celebración privada',
     title: 'Catering y mesas de postres',
     caption: 'Desde coffee break y charcutería hasta estaciones de postres y banquetes completos.',
@@ -111,7 +111,7 @@ export function Essence({ standalone = false }: EssenceProps) {
             <div className="mx-auto max-w-[420px] space-y-3 lg:ml-auto lg:mr-0">
               <div className="overflow-hidden rounded-2xl border border-[#E4D8C7] bg-[#F2EBE0] p-2.5 shadow-[0_14px_34px_rgba(46,38,32,0.06)]">
                 <ClickableImage
-                  src={assetUrl('images/ig-joyero-bienvenida.jpg')}
+                  src={IMAGES.igJoyeroBienvenida}
                   alt="Mesa real de pintura en joyeros con folleto de bienvenida de La Casa de Antonella"
                   caption="Experiencia creativa de bienvenida en La Casa de Antonella"
                   label="La Casa de Antonella"
